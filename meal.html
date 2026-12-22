@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meal Logger - NutriStudent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary": "#006c49",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#6ffbbe",
+                      "tertiary-container": "#28c38a",
+                      "primary": "#006e2f",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "secondary-fixed": "#ffdbca",
+                      "on-primary-container": "#004b1e",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#005321",
+                      "on-tertiary-container": "#004a31",
+                      "outline": "#6d7b6c",
+                      "primary-fixed": "#6bff8f",
+                      "on-tertiary-fixed": "#002113",
+                      "on-primary-fixed": "#002109",
+                      "outline-variant": "#bccbb9",
+                      "on-secondary-fixed-variant": "#783200",
+                      "inverse-primary": "#4ae176",
+                      "surface-tint": "#006e2f",
+                      "surface-container-low": "#eff4ff",
+                      "on-surface": "#0b1c30",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "secondary": "#9d4300",
+                      "on-background": "#0b1c30",
+                      "inverse-surface": "#213145",
+                      "primary-fixed-dim": "#4ae176",
+                      "secondary-fixed-dim": "#ffb690",
+                      "surface-variant": "#d3e4fe",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#5c2400",
+                      "background": "#f8f9ff",
+                      "secondary-container": "#fd761a",
+                      "on-surface-variant": "#3d4a3d",
+                      "on-secondary-fixed": "#341100",
+                      "surface": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#22c55e",
+                      "surface-dim": "#cbdbf5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-desktop": "40px",
+                      "section-gap": "32px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "container-padding-mobile": "20px"
+              },
+              "fontFamily": {
+                      "title-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
+<!-- TopAppBar (Mobile) / SideNavBar (Desktop) -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden flex justify-between items-center px-container-padding-mobile h-16 bg-surface-container-lowest border-b border-outline-variant fixed top-0 w-full z-40">
+<div class="flex items-center gap-2">
+    <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='index.html?view=dashboard'" class="p-1.5 rounded-lg text-primary hover:bg-surface-container transition active:scale-95 cursor-pointer" title="Go Back">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </button>
+    <a href="index.html" class="flex items-center gap-2" title="Go to NutriStudent Home">
+        <div class="w-8 h-8 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-lg flex items-center justify-center font-bold text-lg shadow-sm">N</div>
+        <div class="font-display-lg text-headline-lg-mobile text-primary tracking-tight font-bold">NutriStudent</div>
+    </a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container transition-colors duration-200" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container transition-colors duration-200" data-icon="settings">settings</span>
+<img alt="Student User Profile" class="w-8 h-8 rounded-full object-cover border-2 border-surface-container-highest" data-alt="A clean, modern headshot of a healthy, energetic university student looking warmly at the camera. The background is a soft, light-mode minimalist university setting with natural sunlight. The color palette is bright whites, soft grays, and a touch of vibrant green in their clothing, conveying vitality and a fresh start." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCorYMDObS4cJMetJy9_smZmrDA1RkcYIqhyUMJopkpK96PmFM5tdpLk8brZZAeV3I7jxr_NapW8akkQZAnfru2jQWyp0XwQ6FVJeUhA07fR7HKChat7lS1P9nwaDAdNYTarJbevbfmIG6ecUxvO2ttaTgV4kYOsxHBmYkh85o5iIpQjy4HggZdAOEoE0XXaKLRxBRbqCQgFS7ssFFESi5Ifzyr2MWtLUDB6GC_P5NOZmP7C4gMv4rC"/>
+</div>
+</header>
+<!-- Desktop SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 bg-surface-container-low border-r border-outline-variant p-gutter gap-base fixed left-0 top-0 z-40 shadow-sm shrink-0">
+<div class="flex items-center gap-3 mb-section-gap px-1 mt-4">
+    <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md shrink-0">N</div>
+    <div>
+        <h1 class="font-display-lg text-lg text-primary font-bold tracking-tight leading-tight">NutriStudent</h1>
+        <p class="font-label-sm text-[10px] text-on-surface-variant">Healthy Habits</p>
+    </div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<!-- Dashboard -->
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-3 font-title-md text-title-md transition-all duration-200 hover:scale-[1.02] active:scale-100" href="index.html?view=dashboard">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<!-- Meal Logger (Active) -->
+<a class="flex items-center gap-base bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-title-md text-title-md transition-all duration-200 hover:scale-[1.02] active:scale-100 shadow-[0_4px_14px_0_rgba(34,197,94,0.15)]" href="meal.html">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                Meal Logger
+            </a>
+<!-- Trends -->
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-3 font-title-md text-title-md transition-all duration-200 hover:scale-[1.02] active:scale-100" href="nutriTrend.html">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+                Trends
+            </a>
+<!-- Schedule -->
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-3 font-title-md text-title-md transition-all duration-200 hover:scale-[1.02] active:scale-100" href="schedule.html">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Schedule
+            </a>
+</div>
+<button onclick="window.location.href='meal.html'" class="mt-auto bg-primary text-on-primary font-title-md text-title-md py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-200 flex items-center justify-center gap-2 w-full hover:scale-[1.02] active:scale-95">
+<span class="material-symbols-outlined">add</span>
+            Log Meal
+        </button>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow md:ml-64 pt-16 md:pt-0 p-container-padding-mobile md:p-container-padding-desktop min-h-screen max-w-[1200px] mx-auto w-full">
+<div class="mb-section-gap flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mt-6 md:mt-0">
+<div>
+<h2 class="font-display-lg text-headline-lg text-on-background mb-2">Log Your Meal</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Search or scan to add nutritional info to your daily diary.</p>
+</div>
+<div class="text-right hidden md:block">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Today</p>
+<p class="font-title-md text-title-md text-primary" id="meal-current-date">Today</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-section-gap">
+<!-- Left Column: Search & Categories (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-section-gap">
+<!-- Search Bar -->
+<div class="relative group w-full mb-4">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">search</span>
+<input id="standalone-search-input" onkeyup="filterStandaloneMeal()" class="w-full bg-[#F1F5F9] border-none rounded-xl py-4 pl-12 pr-12 font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all shadow-sm" placeholder="Search for food (chicken, oats, eggs, rice, salad)..." type="text"/>
+<button onclick="simulateStandaloneBarcode()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-surface-container p-2 rounded-lg text-primary hover:bg-surface-container-highest transition-colors" title="Scan Barcode">
+<span class="material-symbols-outlined">barcode_scanner</span>
+</button>
+</div>
+
+<!-- Food Categorization Module -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 mb-4 flex flex-col sm:flex-row gap-4 items-center justify-between">
+    <div class="flex items-center gap-2 text-on-surface">
+        <span class="material-symbols-outlined text-primary">tune</span>
+        <span class="font-title-md text-body-md">Categorize Food</span>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <select id="filter-weight" onchange="filterStandaloneMeal()" class="bg-[#F1F5F9] border-none rounded-lg py-2 pl-4 pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary transition-all shadow-sm">
+            <option value="">Any Weight Goal</option>
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Weight Gain">Weight Gain</option>
+            <option value="Maintenance">Maintenance</option>
+        </select>
+        <select id="filter-diet" onchange="filterStandaloneMeal()" class="bg-[#F1F5F9] border-none rounded-lg py-2 pl-4 pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary transition-all shadow-sm">
+            <option value="">Any Diet</option>
+            <option value="High Protein">High Protein</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Low Carb">Low Carb</option>
+            <option value="Balanced">Balanced</option>
+            <option value="Keto">Keto</option>
+        </select>
+    </div>
+</div>
+
+<!-- Meal Categories Bento Grid -->
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-4">Select Meal Time</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<!-- Breakfast -->
+<div onclick="setStandaloneCategory('Breakfast', this)" class="standalone-cat-btn bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary hover:shadow transition-all group active:scale-95">
+<div class="w-12 h-12 rounded-full bg-[#FFF3E0] flex items-center justify-center text-secondary-container group-hover:bg-secondary-container group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">bakery_dining</span>
+</div>
+<span class="font-title-md text-body-md text-on-surface group-hover:text-primary transition-colors">Breakfast</span>
+</div>
+<!-- Lunch (Active State) -->
+<div onclick="setStandaloneCategory('Lunch', this)" class="standalone-cat-btn bg-surface-container-lowest border-2 border-primary rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer shadow transition-all group active:scale-95 relative overflow-hidden">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill-1">lunch_dining</span>
+</div>
+<span class="font-title-md text-body-md text-primary font-bold">Lunch</span>
+</div>
+<!-- Dinner -->
+<div onclick="setStandaloneCategory('Dinner', this)" class="standalone-cat-btn bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary hover:shadow transition-all group active:scale-95">
+<div class="w-12 h-12 rounded-full bg-[#E3F2FD] flex items-center justify-center text-[#1976D2] group-hover:bg-[#1976D2] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">restaurant_menu</span>
+</div>
+<span class="font-title-md text-body-md text-on-surface group-hover:text-primary transition-colors">Dinner</span>
+</div>
+<!-- Snacks -->
+<div onclick="setStandaloneCategory('Snacks', this)" class="standalone-cat-btn bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary hover:shadow transition-all group active:scale-95">
+<div class="w-12 h-12 rounded-full bg-[#F3E5F5] flex items-center justify-center text-[#7B1FA2] group-hover:bg-[#7B1FA2] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">icecream</span>
+</div>
+<span class="font-title-md text-body-md text-on-surface group-hover:text-primary transition-colors">Snacks</span>
+</div>
+</div>
+</div>
+<!-- Recent / Selected Item Preview -->
+<div class="bg-[#F8FAFC] rounded-[16px] border border-[#E2E8F0] p-6 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 id="standalone-food-name" class="font-title-md text-title-md text-on-surface">Grilled Chicken Salad</h3>
+<p id="standalone-food-desc" class="font-body-md text-body-md text-on-surface-variant">1 bowl (350g) • Homemade Campus Special</p>
+</div>
+<div class="flex gap-2">
+<span id="standalone-tag-1" class="px-3 py-1 bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm rounded-full border border-tertiary/20 backdrop-blur-sm">High Protein</span>
+<span id="standalone-tag-2" class="px-3 py-1 bg-primary/10 text-primary font-label-sm text-label-sm rounded-full border border-primary/20 backdrop-blur-sm">Low Carb</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-6">
+<div class="text-center p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30">
+<p id="standalone-kcal" class="font-display-lg text-headline-lg-mobile text-on-surface font-extrabold">320</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Kcal</p>
+</div>
+<div class="text-center p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30">
+<p id="standalone-protein" class="font-title-md text-title-md text-on-surface font-bold">42g</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Protein</p>
+</div>
+<div class="text-center p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30">
+<p id="standalone-carbs" class="font-title-md text-title-md text-on-surface font-bold">12g</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Carbs</p>
+</div>
+<div class="text-center p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30">
+<p id="standalone-fat" class="font-title-md text-title-md text-on-surface font-bold">14g</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fat</p>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-4 pt-4 border-t border-outline-variant/30">
+<button onclick="resetStandaloneMeal()" class="px-6 py-2 border-2 border-secondary-container text-secondary-container font-title-md text-body-md rounded-xl hover:bg-secondary-container/5 transition-colors active:scale-95">Reset</button>
+<button onclick="logStandaloneMeal()" class="px-6 py-2 bg-primary text-on-primary font-title-md text-body-md rounded-xl shadow-md hover:shadow-lg hover:bg-surface-tint transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span id="standalone-btn-text">Add to Lunch</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Daily Summary (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-section-gap">
+<!-- Daily Summary Card -->
+<div class="glass-panel rounded-[16px] p-6 shadow-sm sticky top-24">
+<h3 class="font-title-md text-title-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Logged Today
+                    </h3>
+<!-- Calories Ring (Simulated with text/progress for layout simplicity, maintaining clean UI) -->
+<div class="flex flex-col items-center justify-center mb-8 relative">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-dasharray="351.85" stroke-dashoffset="140" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="font-display-lg text-headline-lg-mobile text-on-surface">1,240</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">/ 2000 kcal</span>
+</div>
+</div>
+<div class="space-y-5">
+<!-- Protein Progress -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">Protein</span>
+<span class="text-on-surface-variant">85g / 120g</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary-container to-primary w-[70%] rounded-full"></div>
+</div>
+</div>
+<!-- Carbs Progress -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">Carbs</span>
+<span class="text-on-surface-variant">140g / 250g</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#FFB74D] to-secondary-container w-[56%] rounded-full"></div>
+</div>
+</div>
+<!-- Fat Progress -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">Fat</span>
+<span class="text-on-surface-variant">45g / 65g</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#90CAF9] to-[#1E88E5] w-[69%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 bg-tertiary-container/10 rounded-xl border border-tertiary-container/20 flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary mt-0.5">celebration</span>
+<p class="font-body-md text-label-sm text-on-surface">Great job! You're on track to hit your protein goal today.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant rounded-t-xl shadow-lg pb-safe">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-colors active:scale-95" href="index.html?view=dashboard">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<!-- Log (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform shadow-[0_2px_8px_rgba(34,197,94,0.3)]" href="meal.html">
+<span class="material-symbols-outlined" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-sm text-label-sm mt-1">Log</span>
+</a>
+<!-- Trends -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-colors active:scale-95" href="nutriTrend.html">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Trends</span>
+</a>
+<!-- Schedule -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-colors active:scale-95" href="schedule.html">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-label-sm mt-1">Schedule</span>
+</a>
+</nav>
+
+<script>
+    // Set dynamic current date
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateElem = document.getElementById('meal-current-date');
+        if (dateElem) {
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            dateElem.textContent = new Date().toLocaleDateString('en-US', options);
+        }
+    });
+
+    let selectedStandaloneCat = 'Lunch';
+
+    function setStandaloneCategory(cat, element) {
+        selectedStandaloneCat = cat;
+        document.getElementById('standalone-btn-text').textContent = 'Add to ' + cat;
+
+        const allButtons = document.querySelectorAll('.standalone-cat-btn');
+        allButtons.forEach(btn => {
+            btn.className = "standalone-cat-btn bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary hover:shadow transition-all group active:scale-95";
+            const text = btn.querySelector('span:last-child');
+            if (text) text.className = "font-title-md text-body-md text-on-surface group-hover:text-primary transition-colors";
+            const iconBox = btn.querySelector('div');
+            if (iconBox) iconBox.className = "w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors";
+        });
+
+        element.className = "standalone-cat-btn bg-surface-container-lowest border-2 border-primary rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer shadow transition-all group active:scale-95 relative overflow-hidden";
+        const activeText = element.querySelector('span:last-child');
+        if (activeText) activeText.className = "font-title-md text-body-md text-primary font-bold";
+        const activeIconBox = element.querySelector('div');
+        if (activeIconBox) activeIconBox.className = "w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center";
+    }
+
+    const mealPresets = [
+        { name: "Grilled Chicken Salad", desc: "1 bowl (350g) • Homemade Campus Special", kcal: 320, p: 42, c: 12, f: 14, tag1: "High Protein", tag2: "Low Carb", weightCat: "Weight Loss", dietCat: "High Protein" },
+        { name: "Oatmeal with Honey & Banana", desc: "1 warm bowl (250g) • Quick Hostel Breakfast", kcal: 280, p: 10, c: 54, f: 5, tag1: "Fiber Rich", tag2: "Energy Boost", weightCat: "Maintenance", dietCat: "Balanced" },
+        { name: "Hostel Dal Rice & Veggies", desc: "1 mess platter (400g) • Balanced Mess Meal", kcal: 460, p: 20, c: 78, f: 8, tag1: "Vegetarian", tag2: "Wholesome", weightCat: "Weight Gain", dietCat: "Balanced" },
+        { name: "Paneer & Veggie Wrap", desc: "1 whole wheat wrap • Cafeteria Grab & Go", kcal: 390, p: 24, c: 42, f: 15, tag1: "High Protein", tag2: "Calcium Rich", weightCat: "Maintenance", dietCat: "High Protein" },
+        { name: "Boiled Eggs with Whole Toast", desc: "2 eggs + 2 slices toast with butter", kcal: 340, p: 18, c: 28, f: 16, tag1: "High Protein", tag2: "Quick Prep", weightCat: "Maintenance", dietCat: "Balanced" },
+        { name: "Quinoa & Roasted Veggie Bowl", desc: "1 bowl (300g) • Vegan Power Meal", kcal: 310, p: 12, c: 45, f: 10, tag1: "Vegan", tag2: "High Fiber", weightCat: "Weight Loss", dietCat: "Vegan" },
+        { name: "Greek Yogurt with Mixed Berries", desc: "1 serving (200g) • Refreshing Snack", kcal: 180, p: 15, c: 22, f: 4, tag1: "Probiotic", tag2: "Antioxidant", weightCat: "Weight Loss", dietCat: "Balanced" },
+        { name: "Baked Salmon with Sweet Potato", desc: "1 plate (350g) • Heart Healthy Dinner", kcal: 450, p: 35, c: 30, f: 22, tag1: "Omega-3", tag2: "High Protein", weightCat: "Maintenance", dietCat: "High Protein" },
+        { name: "Avocado & Chickpea Salad", desc: "1 bowl (250g) • Quick Fresh Lunch", kcal: 340, p: 11, c: 35, f: 18, tag1: "Healthy Fats", tag2: "Plant Protein", weightCat: "Maintenance", dietCat: "Vegan" },
+        { name: "Tofu & Broccoli Stir-fry", desc: "1 plate (350g) • Asian Style Dinner", kcal: 290, p: 22, c: 18, f: 14, tag1: "Low Carb", tag2: "Vegan", weightCat: "Weight Loss", dietCat: "Vegan" },
+        { name: "Lentil Soup (Dal) with Rice", desc: "1 hearty bowl • Budget Friendly", kcal: 350, p: 18, c: 65, f: 4, tag1: "Budget", tag2: "High Fiber", weightCat: "Maintenance", dietCat: "Vegan" },
+        { name: "Peanut Butter & Banana Sandwich", desc: "2 slices whole wheat bread • Budget Friendly", kcal: 380, p: 14, c: 48, f: 16, tag1: "Budget", tag2: "Energy Boost", weightCat: "Weight Gain", dietCat: "Balanced" },
+        { name: "Scrambled Eggs & Spinach on Toast", desc: "2 eggs & 1 slice toast • Budget Friendly", kcal: 290, p: 16, c: 15, f: 18, tag1: "Budget", tag2: "High Protein", weightCat: "Weight Loss", dietCat: "High Protein" },
+        { name: "Chickpea (Chole) Curry & Roti", desc: "1 bowl curry & 2 rotis • Budget Friendly", kcal: 420, p: 15, c: 60, f: 12, tag1: "Budget", tag2: "Vegetarian", weightCat: "Maintenance", dietCat: "Vegan" },
+        { name: "Overnight Oats with Apple", desc: "1 jar (250g) • Budget Friendly Breakfast", kcal: 260, p: 8, c: 50, f: 4, tag1: "Budget", tag2: "Quick Prep", weightCat: "Weight Loss", dietCat: "Balanced" },
+        { name: "Black Bean & Corn Bowl", desc: "1 bowl (300g) • Budget Friendly Lunch", kcal: 330, p: 14, c: 55, f: 6, tag1: "Budget", tag2: "Vegan", weightCat: "Maintenance", dietCat: "Vegan" },
+        { name: "Turkey & Spinach Wrap", desc: "1 wrap (250g) • High Protein Lunch", kcal: 310, p: 28, c: 22, f: 10, tag1: "High Protein", tag2: "Low Carb", weightCat: "Weight Loss", dietCat: "High Protein" },
+        { name: "Tuna Salad with Mixed Greens", desc: "1 bowl (300g) • Light & Fresh", kcal: 280, p: 32, c: 8, f: 12, tag1: "High Protein", tag2: "Low Carb", weightCat: "Weight Loss", dietCat: "Low Carb" },
+        { name: "Chicken Fajita Bowl (No Rice)", desc: "1 bowl (350g) • Keto Friendly", kcal: 350, p: 40, c: 15, f: 14, tag1: "High Protein", tag2: "Keto", weightCat: "Weight Loss", dietCat: "Keto" },
+        { name: "Egg White & Turkey Bacon Scramble", desc: "1 plate (200g) • Lean Breakfast", kcal: 220, p: 30, c: 5, f: 8, tag1: "High Protein", tag2: "Low Calorie", weightCat: "Weight Loss", dietCat: "High Protein" }
+    ];
+
+    function applyStandaloneFood(f) {
+        document.getElementById('standalone-food-name').textContent = f.name;
+        document.getElementById('standalone-food-desc').textContent = f.desc;
+        document.getElementById('standalone-kcal').textContent = f.kcal;
+        document.getElementById('standalone-protein').textContent = f.p + 'g';
+        document.getElementById('standalone-carbs').textContent = f.c + 'g';
+        document.getElementById('standalone-fat').textContent = f.f + 'g';
+        document.getElementById('standalone-tag-1').textContent = f.tag1;
+        document.getElementById('standalone-tag-2').textContent = f.tag2;
+    }
+
+    function filterStandaloneMeal() {
+        const query = document.getElementById('standalone-search-input').value.toLowerCase().trim();
+        const weightFilter = document.getElementById('filter-weight').value;
+        const dietFilter = document.getElementById('filter-diet').value;
+
+        let matched = false;
+        for (const m of mealPresets) {
+            let matchesQuery = query.length === 0 || m.name.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query);
+            let matchesWeight = weightFilter === "" || m.weightCat === weightFilter;
+            let matchesDiet = dietFilter === "" || m.dietCat === dietFilter;
+
+            if (matchesQuery && matchesWeight && matchesDiet) {
+                applyStandaloneFood(m);
+                matched = true;
+                break;
+            }
+        }
+        
+        if (!matched && query.length === 0 && weightFilter === "" && dietFilter === "") {
+            applyStandaloneFood(mealPresets[0]);
+        }
+    }
+
+    function resetStandaloneMeal() {
+        document.getElementById('standalone-search-input').value = '';
+        applyStandaloneFood(mealPresets[0]);
+    }
+
+    function simulateStandaloneBarcode() {
+        const randomItem = mealPresets[Math.floor(Math.random() * mealPresets.length)];
+        applyStandaloneFood(randomItem);
+        alert(`📸 Barcode Scanned Successfully!\nDetected: "${randomItem.name}" (${randomItem.kcal} kcal)`);
+    }
+
+    function logStandaloneMeal() {
+        const name = document.getElementById('standalone-food-name').textContent;
+        const kcal = document.getElementById('standalone-kcal').textContent;
+        alert(`✅ Successfully added "${name}" (${kcal} kcal) to your ${selectedStandaloneCat} log!`);
+    }
+</script>
+</body></html>

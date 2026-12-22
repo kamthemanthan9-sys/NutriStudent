@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriStudent - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --primary-light: #ecfdf5;
+            --border: #e2e8f0;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .auth-container {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Left Branding Banner */
+        .auth-banner {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .banner-content h2 {
+            font-size: 2rem;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .banner-content p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Right Form Area */
+        .auth-form-area {
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-main);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form state visibility controls */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-banner {
+                display: none;
+                /* Hide banner on mobile for compact layout */
+            }
+
+            .auth-form-area {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Upper Left Backward Arrow Button -->
+    <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='index.html'" style="position: fixed; top: 1.5rem; left: 1.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #ffffff; border: 1px solid #e2e8f0; color: #334155; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); cursor: pointer; z-index: 999; transition: all 0.2s;" title="Go Back">
+        <span class="material-symbols-outlined" style="font-size: 22px;">arrow_back</span>
+    </button>
+
+    <div class="auth-container">
+
+        <!-- Left Banner -->
+        <div class="auth-banner">
+            <a href="index.html" class="brand" style="text-decoration: none; color: white;" title="Go to NutriStudent Home">
+                <div class="brand-icon">N</div>
+                <span>NutriStudent</span>
+            </a>
+
+            <div class="banner-content">
+                <h2>Fuel Your Body, Master Your Studies.</h2>
+                <p>Keep track of your meal logs, macro targets, and daily water intake effortlessly.</p>
+
+                <ul class="features-list">
+                    <li>✅ Daily calorie & macro target tracking</li>
+                    <li>✅ Budget manager for student food expenses</li>
+                </ul>
+            </div>
+
+            <div style="font-size: 0.8rem; opacity: 0.8;">
+                © 2026 NutriStudent Inc.
+            </div>
+        </div>
+
+        <!-- Right Form Section -->
+        <div class="auth-form-area">
+
+            <!-- ================= LOGIN FORM (SHOWS FIRST BY DEFAULT) ================= -->
+            <div id="loginSection" class="form-section active">
+                <div class="form-header">
+                    <h1>Sign In</h1>
+                    <p>Welcome back! Please enter your details.</p>
+                </div>
+
+                <form onsubmit="handleAuth(event, 'login')">
+                    <div class="form-group">
+                        <label for="login-email">Student Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="alex@university.edu"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label for="login-password">Password</label>
+                            <a href="javascript:void(0)" onclick="alert('Password reset link sent to your registered email.')"
+                                style="font-size: 0.75rem; color: var(--primary); text-decoration: none; margin-bottom: 0.5rem;">Forgot?</a>
+                        </div>
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Sign In</button>
+                </form>
+
+                <div class="toggle-text">
+                    Don't have an account? <a href="javascript:void(0)" onclick="switchForm('signup')">Sign Up</a>
+                </div>
+            </div>
+
+            <!-- ================= SIGNUP FORM (HIDDEN UNTIL SWITCHED) ================= -->
+            <div id="signupSection" class="form-section">
+                <div class="form-header">
+                    <h1>Create Account</h1>
+                    <p>Start tracking your daily student nutrition journey.</p>
+                </div>
+
+                <form onsubmit="handleAuth(event, 'signup')">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" class="form-control" placeholder="Alex Taylor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-status">Student Status</label>
+                            <select id="signup-status" class="form-control" required>
+                                <option value="hosteller">Hosteller / Mess</option>
+                                <option value="day-scholar">Day Scholar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">University / Personal Email</label>
+                        <input type="email" id="signup-email" class="form-control" placeholder="alex@university.edu"
+                            required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" class="form-control" placeholder="••••••••"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-calorie-goal">Calorie Goal (kcal)</label>
+                            <input type="number" id="signup-calorie-goal" class="form-control" placeholder="2200"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Create Free Account</button>
+                </form>
+
+                <div class="toggle-text">
+                    Already have an account? <a href="javascript:void(0)" onclick="switchForm('login')">Sign In</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Dynamically toggle between Login and Signup forms
+        function switchForm(target) {
+            const loginSection = document.getElementById('loginSection');
+            const signupSection = document.getElementById('signupSection');
+
+            if (target === 'signup') {
+                loginSection.classList.remove('active');
+                signupSection.classList.add('active');
+            } else {
+                signupSection.classList.remove('active');
+                loginSection.classList.add('active');
+            }
+        }
+
+        // Auto-switch based on URL param or hash (?mode=signup or #signup)
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const mode = params.get('mode');
+            const hash = window.location.hash;
+
+            if (mode === 'signup' || hash === '#signup') {
+                switchForm('signup');
+            } else if (mode === 'login' || hash === '#login') {
+                switchForm('login');
+            }
+        });
+
+        // Placeholder Auth Handler
+        function handleAuth(event, type) {
+            event.preventDefault();
+            if (type === 'login') {
+                alert('Logging in... Redirecting to Dashboard.');
+                window.location.href = 'index.html';
+            } else {
+                alert('Account created successfully! Please complete your mandatory BMI & Health setup.');
+                window.location.href = 'BMI.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

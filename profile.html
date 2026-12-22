@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriStudent - My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill-1 { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-800">
+
+    <!-- Top Navigation Bar with Directing Logo -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='register.html'" class="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition active:scale-95 flex items-center justify-center cursor-pointer" title="Go Back">
+                    <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+                </button>
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer" title="Go to NutriStudent Home">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-md group-hover:scale-105 transition shrink-0">N</div>
+                    <span class="text-2xl font-bold tracking-tight text-slate-900">Nutri<span class="text-emerald-600">Student</span></span>
+                </a>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">lock</span>
+                    Mandatory Step
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Form Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 md:py-12 flex-1 w-full">
+        <!-- Step Header -->
+        <div class="mb-8 text-center max-w-xl mx-auto">
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Student Profile</h1>
+            <p class="text-slate-500 text-sm mt-2">
+                Manage your personal details and body metrics to recalculate your nutritional goals.
+            </p>
+        </div>
+
+        <form onsubmit="handleBmiSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Column: Inputs (7 cols) -->
+            <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <!-- Personal Details -->
+                <div class="mb-6 border-b border-slate-200 pb-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600">person</span> Personal Details</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Full Name</label>
+                            <input type="text" id="prof-name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" placeholder="e.g. Alex Mercer" required/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">College/University</label>
+                            <input type="text" id="prof-college" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" placeholder="e.g. MIT" required/>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Email</label>
+                                <input type="email" id="prof-email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" placeholder="alex@university.edu" required/>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Status</label>
+                                <select id="prof-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                                    <option value="hosteller">Hosteller / Mess</option>
+                                    <option value="day-scholar">Day Scholar</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 mt-4"><span class="material-symbols-outlined text-emerald-600">monitor_weight</span> Body Metrics</h3>
+
+                <!-- Gender Selection -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">1. Biological Gender</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="flex flex-col items-center justify-center p-3 border-2 border-emerald-600 bg-emerald-50/50 rounded-xl cursor-pointer gender-option" onclick="setGender('male', this)">
+                            <input type="radio" name="gender" value="male" checked class="hidden"/>
+                            <span class="material-symbols-outlined text-emerald-600 text-2xl mb-1">male</span>
+                            <span class="text-xs font-bold text-slate-800">Male</span>
+                        </label>
+                        <label class="flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 gender-option" onclick="setGender('female', this)">
+                            <input type="radio" name="gender" value="female" class="hidden"/>
+                            <span class="material-symbols-outlined text-slate-600 text-2xl mb-1">female</span>
+                            <span class="text-xs font-bold text-slate-800">Female</span>
+                        </label>
+                        <label class="flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 gender-option" onclick="setGender('other', this)">
+                            <input type="radio" name="gender" value="other" class="hidden"/>
+                            <span class="material-symbols-outlined text-slate-600 text-2xl mb-1">person</span>
+                            <span class="text-xs font-bold text-slate-800">Other</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Age, Height & Weight Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Age -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Age</label>
+                        <div class="relative">
+                            <input type="number" id="input-age" oninput="calculateLiveBMI()" value="20" min="15" max="80" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" required/>
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">yrs</span>
+                        </div>
+                    </div>
+                    <!-- Height -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Height</label>
+                        <div class="relative">
+                            <input type="number" id="input-height" oninput="calculateLiveBMI()" value="175" min="100" max="250" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" required/>
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">cm</span>
+                        </div>
+                    </div>
+                    <!-- Weight -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Weight</label>
+                        <div class="relative">
+                            <input type="number" id="input-weight" oninput="calculateLiveBMI()" value="68" min="30" max="250" step="0.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" required/>
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Activity Level -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. College Activity Level</label>
+                    <select id="input-activity" onchange="calculateLiveBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                        <option value="1.2">Sedentary (Mostly studying &amp; computer labs)</option>
+                        <option value="1.375" selected>Lightly Active (Walking across campus daily)</option>
+                        <option value="1.55">Moderately Active (Sports, gym 3-5 days/week)</option>
+                        <option value="1.725">Very Active (College varsity sports or intense training)</option>
+                    </select>
+                </div>
+
+                <!-- Primary Fitness Goal -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">3. Nutrition Goal</label>
+                        <span id="goal-recommendation" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 hidden"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <label id="label-maintain" class="flex items-center gap-2 p-3 border-2 border-emerald-600 bg-emerald-50/40 rounded-xl cursor-pointer goal-option" onclick="setGoal('maintain', this)">
+                            <input type="radio" name="goal" value="maintain" checked class="hidden"/>
+                            <span class="text-xs font-bold text-slate-800">Maintain</span>
+                        </label>
+                        <label id="label-fatloss" class="flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 goal-option" onclick="setGoal('fatloss', this)">
+                            <input type="radio" name="goal" value="fatloss" class="hidden"/>
+                            <span class="text-xs font-bold text-slate-800">Weight Loss</span>
+                        </label>
+                        <label id="label-muscle" class="flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 goal-option" onclick="setGoal('muscle', this)">
+                            <input type="radio" name="goal" value="muscle" class="hidden"/>
+                            <span class="text-xs font-bold text-slate-800">Muscle Gain</span>
+                        </label>
+                        <label id="label-weightgain" class="flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 goal-option" onclick="setGoal('weightgain', this)">
+                            <input type="radio" name="goal" value="weightgain" class="hidden"/>
+                            <span class="text-xs font-bold text-slate-800">Weight Gain</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dietary Restrictions / Allergies -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Dietary Preference &amp; Allergies</label>
+                    <select id="input-diet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                        <option value="none">No Restrictions (Standard Cafeteria &amp; Mess)</option>
+                        <option value="veg">Vegetarian</option>
+                        <option value="vegan">Vegan / Plant Based</option>
+                        <option value="nut">Nut Allergy Safe</option>
+                        <option value="diabetic">Diabetes / Low Sugar Diet</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Right Column: Real-time BMI Readout (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+                    
+                    <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center justify-between">
+                        <span>Your BMI Score</span>
+                        <span id="bmi-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            Normal (Healthy)
+                        </span>
+                    </h2>
+
+                    <!-- BMI Big Number Display -->
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span id="bmi-val" class="text-5xl font-black text-slate-900 tracking-tight">22.2</span>
+                        <span class="text-sm font-bold text-slate-400">kg/m²</span>
+                    </div>
+
+                    <!-- BMI Scale Indicator -->
+                    <div class="space-y-1.5 mb-6">
+                        <div class="h-3 w-full bg-slate-100 rounded-full flex overflow-hidden p-0.5 gap-0.5">
+                            <div class="h-full bg-blue-400 rounded-l-full w-[25%]" title="Underweight (&lt;18.5)"></div>
+                            <div class="h-full bg-emerald-500 w-[35%]" title="Normal (18.5 - 24.9)"></div>
+                            <div class="h-full bg-amber-400 w-[20%]" title="Overweight (25 - 29.9)"></div>
+                            <div class="h-full bg-rose-500 rounded-r-full w-[20%]" title="Obese (≥30)"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-400 font-semibold px-1">
+                            <span>Under 18.5</span>
+                            <span>18.5 - 24.9</span>
+                            <span>25 - 29.9</span>
+                            <span>30+</span>
+                        </div>
+                    </div>
+
+                    <!-- Target Recommendation Preview -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3 mb-6">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[16px] text-emerald-600">insights</span>
+                            Calculated Daily Nutrition Targets
+                        </h3>
+                        <div class="flex justify-between items-center border-b border-slate-200/60 pb-2">
+                            <span class="text-xs text-slate-600 font-medium">Daily Calorie Target:</span>
+                            <span id="target-calories" class="text-base font-extrabold text-emerald-700">2,200 kcal</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Protein</span>
+                                <span id="target-protein" class="font-bold text-slate-800">110g</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Carbs</span>
+                                <span id="target-carbs" class="font-bold text-slate-800">250g</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Fats</span>
+                                <span id="target-fats" class="font-bold text-slate-800">65g</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                        <span>Save Profile &amp; Goals</span>
+                        <span class="material-symbols-outlined text-[18px]">save</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        © 2026 NutriStudent Project. All rights reserved.
+    </footer>
+
+    <!-- Script for Live BMI & Target Calculations -->
+    <script>
+        let currentGender = 'male';
+        let currentGoal = 'maintain';
+
+        function setGender(gender, element) {
+            currentGender = gender;
+            document.querySelectorAll('.gender-option').forEach(el => {
+                el.className = 'flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 gender-option';
+                const icon = el.querySelector('.material-symbols-outlined');
+                if (icon) icon.className = 'material-symbols-outlined text-slate-600 text-2xl mb-1';
+            });
+            element.className = 'flex flex-col items-center justify-center p-3 border-2 border-emerald-600 bg-emerald-50/50 rounded-xl cursor-pointer gender-option';
+            const activeIcon = element.querySelector('.material-symbols-outlined');
+            if (activeIcon) activeIcon.className = 'material-symbols-outlined text-emerald-600 text-2xl mb-1';
+            calculateLiveBMI();
+        }
+
+        function setGoal(goal, element) {
+            currentGoal = goal;
+            document.querySelectorAll('.goal-option').forEach(el => {
+                el.className = 'flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 goal-option';
+            });
+            element.className = 'flex items-center gap-2 p-3 border-2 border-emerald-600 bg-emerald-50/40 rounded-xl cursor-pointer goal-option';
+            calculateLiveBMI();
+        }
+
+        function calculateLiveBMI() {
+            const age = parseFloat(document.getElementById('input-age').value) || 20;
+            const height = parseFloat(document.getElementById('input-height').value) || 175;
+            const weight = parseFloat(document.getElementById('input-weight').value) || 68;
+            const activity = parseFloat(document.getElementById('input-activity').value) || 1.375;
+
+            if (height > 0 && weight > 0) {
+                // BMI Formula: kg / (m^2)
+                const heightM = height / 100;
+                const bmi = (weight / (heightM * heightM)).toFixed(1);
+                document.getElementById('bmi-val').textContent = bmi;
+
+                // Category, Badge & Recommendation
+                const badge = document.getElementById('bmi-badge');
+                const recommendation = document.getElementById('goal-recommendation');
+                
+                if (bmi < 18.5) {
+                    badge.textContent = 'Underweight';
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800 border border-blue-200';
+                    recommendation.textContent = 'Recommended: Weight Gain';
+                    recommendation.classList.remove('hidden');
+                } else if (bmi <= 24.9) {
+                    badge.textContent = 'Normal (Healthy)';
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                    recommendation.textContent = 'Recommended: Maintain / Muscle Gain';
+                    recommendation.classList.remove('hidden');
+                } else if (bmi <= 29.9) {
+                    badge.textContent = 'Overweight';
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200';
+                    recommendation.textContent = 'Recommended: Weight Loss';
+                    recommendation.classList.remove('hidden');
+                } else {
+                    badge.textContent = 'Obese';
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
+                    recommendation.textContent = 'Recommended: Weight Loss';
+                    recommendation.classList.remove('hidden');
+                }
+
+                // Basal Metabolic Rate (Mifflin-St Jeor)
+                let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+                if (currentGender === 'male') {
+                    bmr += 5;
+                } else {
+                    bmr -= 161;
+                }
+
+                let tdee = bmr * activity;
+                if (currentGoal === 'fatloss') tdee -= 400;
+                if (currentGoal === 'muscle') tdee += 350;
+                if (currentGoal === 'weightgain') tdee += 500;
+
+                const targetCal = Math.round(tdee);
+                const proteinGrams = Math.round(weight * ((currentGoal === 'muscle' || currentGoal === 'weightgain') ? 2.0 : 1.6));
+                const fatGrams = Math.round((targetCal * 0.25) / 9);
+                const carbGrams = Math.round((targetCal - (proteinGrams * 4) - (fatGrams * 9)) / 4);
+
+                document.getElementById('target-calories').textContent = targetCal.toLocaleString() + ' kcal';
+                document.getElementById('target-protein').textContent = proteinGrams + 'g';
+                document.getElementById('target-carbs').textContent = carbGrams + 'g';
+                document.getElementById('target-fats').textContent = fatGrams + 'g';
+            }
+        }
+
+        let calculatedTargets = { calorieGoal: 2200, proteinGoal: 110, carbsGoal: 250, fatGoal: 65, bmi: 22.2 };
+
+        function handleBmiSubmit(e) {
+            e.preventDefault();
+            const age = parseFloat(document.getElementById('input-age')?.value) || 20;
+            const height = parseFloat(document.getElementById('input-height')?.value) || 175;
+            const weight = parseFloat(document.getElementById('input-weight')?.value) || 68;
+            const heightM = height / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+            if (currentGender === 'male') bmr += 5;
+            else bmr -= 161;
+
+            const activity = parseFloat(document.getElementById('input-activity')?.value) || 1.375;
+            let tdee = bmr * activity;
+            if (currentGoal === 'fatloss') tdee -= 400;
+            if (currentGoal === 'muscle') tdee += 350;
+            if (currentGoal === 'weightgain') tdee += 500;
+
+            const targetCal = Math.round(tdee);
+            const proteinGrams = Math.round(weight * ((currentGoal === 'muscle' || currentGoal === 'weightgain') ? 2.0 : 1.6));
+            const fatGrams = Math.round((targetCal * 0.25) / 9);
+            const carbGrams = Math.round((targetCal - (proteinGrams * 4) - (fatGrams * 9)) / 4);
+
+            
+            const profileData = {
+                name: document.getElementById('prof-name').value,
+                college: document.getElementById('prof-college').value,
+                email: document.getElementById('prof-email').value,
+                status: document.getElementById('prof-status').value,
+                bmi: bmi,
+                calorieGoal: targetCal,
+                proteinGoal: proteinGrams,
+                carbsGoal: carbGrams,
+                fatGoal: fatGrams,
+                hasCompletedBmi: true
+            };
+            localStorage.setItem('student_nutrition_profile', JSON.stringify(profileData));
+
+            alert(`✅ Profile updated successfully! Your personalized daily target is ${targetCal.toLocaleString()} kcal.`);
+            window.location.href = 'index.html';
+        }
+
+        // Initialize on load
+        calculateLiveBMI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>NutriStudent - Smart Campus Nutrition &amp; Schedule</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#006c49",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary-container": "#28c38a",
+                        "primary": "#006e2f",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-fixed": "#ffdbca",
+                        "on-primary-container": "#004b1e",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-tertiary-container": "#004a31",
+                        "outline": "#6d7b6c",
+                        "primary-fixed": "#6bff8f",
+                        "on-tertiary-fixed": "#002113",
+                        "on-primary-fixed": "#002109",
+                        "outline-variant": "#bccbb9",
+                        "on-secondary-fixed-variant": "#783200",
+                        "inverse-primary": "#4ae176",
+                        "surface-tint": "#006e2f",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "secondary": "#9d4300",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "primary-fixed-dim": "#4ae176",
+                        "secondary-fixed-dim": "#ffb690",
+                        "surface-variant": "#d3e4fe",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5c2400",
+                        "background": "#f8f9ff",
+                        "secondary-container": "#fd761a",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-secondary-fixed": "#341100",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "surface-dim": "#cbdbf5"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill-1 {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+        .chart-bar {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-section {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #E2E8F0;
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-800">
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 1: LANDING PAGE -->
+    <!-- ========================================================================= -->
+    <div id="view-landing" class="view-section flex-col min-h-screen flex">
+        <!-- Landing Navbar -->
+        <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                <!-- Directing Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="navigateTo('landing')" title="Go to NutriStudent Home">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-md group-hover:scale-105 transition shrink-0">N</div>
+                    <span class="text-2xl font-black text-slate-900 tracking-tight">Nutri<span class="text-emerald-600">Student</span></span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="navigateTo('register', 'login')" class="border border-slate-300 hover:border-emerald-600 text-slate-700 hover:text-emerald-700 font-semibold text-sm px-4 py-2 rounded-xl transition active:scale-95">Sign In</button>
+                    <button onclick="navigateTo('register', 'signup')" class="border-2 border-emerald-600 hover:bg-emerald-50 text-emerald-700 font-bold text-sm px-4 py-2 rounded-xl transition active:scale-95">Sign Up</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Landing Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 pt-6 pb-12 md:pt-10 md:pb-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center flex-1">
+            <div>
+                <span class="text-xs uppercase tracking-widest font-bold text-emerald-600 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 inline-block">
+                    ⚡ College Nutrition &amp; Timetable Automated
+                </span>
+                <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mt-4 leading-tight">
+                    Diet plans synchronized with your class schedule &amp; health needs.
+                </h1>
+                <p class="text-slate-600 text-base md:text-lg mt-4 leading-relaxed">
+                    No generic diets. NutriStudent factors in your BMI, medical conditions, and daily class timetable to plan energy-boosting meals around labs, lectures, and study sessions.
+                </p>
+            </div>
+            <div class="bg-gradient-to-tr from-emerald-100/70 via-teal-50 to-emerald-50 border border-emerald-100/80 rounded-3xl p-8 md:p-10 shadow-sm relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-emerald-600 text-white rounded-xl flex items-center justify-center font-bold text-lg">✓</div>
+                    <h3 class="text-xl font-bold text-slate-800">How NutriStudent Adapts</h3>
+                </div>
+                <ul class="space-y-5 text-sm text-slate-600">
+                    <li class="flex items-start gap-3.5 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-white/60">
+                        <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                        <div><strong class="text-slate-800 font-semibold">Timetable Sync:</strong> Suggests quick 10-minute snacks between back-to-back lectures and hearty meals before 4-hour labs.</div>
+                    </li>
+                    <li class="flex items-start gap-3.5 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-white/60">
+                        <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                        <div><strong class="text-slate-800 font-semibold">Medical Safety:</strong> Automated filtering for diabetes, lactose intolerance, celiac disease, and nut allergies.</div>
+                    </li>
+                    <li class="flex items-start gap-3.5 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-white/60">
+                        <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
+                        <div><strong class="text-slate-800 font-semibold">Daily Student Schedule:</strong> Keeps your meals, hydration glasses, study blocks, and gym sessions perfectly balanced.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Landing Footer -->
+        <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+            © 2026 NutriStudent Project. All rights reserved.
+        </footer>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 2: AUTH / REGISTER & SIGN IN -->
+    <!-- ========================================================================= -->
+    <div id="view-register" class="view-section hidden min-h-screen flex items-center justify-center p-4 md:p-8 bg-slate-50 relative">
+        <!-- Upper Left Backward Arrow Button -->
+        <button onclick="goBack()" class="fixed top-4 left-4 md:top-6 md:left-6 w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 flex items-center justify-center shadow-md transition active:scale-95 z-50 cursor-pointer" title="Go Back">
+            <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+        </button>
+        <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-4xl grid md:grid-cols-12 overflow-hidden shadow-xl">
+            <!-- Left Branding Banner -->
+            <div class="md:col-span-5 bg-gradient-to-br from-[#059669] to-[#10b981] text-white p-8 md:p-10 flex flex-col justify-between relative">
+                <div>
+                    <!-- Directing Logo -->
+                    <div class="flex items-center gap-3 cursor-pointer mb-8 group" onclick="navigateTo('landing')" title="Go to NutriStudent Home">
+                        <div class="w-10 h-10 bg-white/20 backdrop-blur-md text-white rounded-xl flex items-center justify-center font-bold text-xl border border-white/30 group-hover:scale-105 transition shrink-0">N</div>
+                        <span class="text-2xl font-bold tracking-tight">NutriStudent</span>
+                    </div>
+
+                    <h2 class="text-2xl md:text-3xl font-bold leading-tight mb-3">Fuel Your Body, Master Your Studies.</h2>
+                    <p class="text-emerald-50 text-sm opacity-90 leading-relaxed mb-6">
+                        Keep track of your meal logs, macro targets, class schedule, and daily water intake effortlessly.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-emerald-50">
+                        <li class="flex items-center gap-2"><span>✅</span> Daily calorie &amp; macro target tracking</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Timetable synchronized meal schedule</li>
+                        <li class="flex items-center gap-2"><span>✅</span> Mandatory personalized BMI profile</li>
+                    </ul>
+                </div>
+
+                <div class="pt-8 border-t border-white/20 mt-8 flex justify-between items-center text-xs text-emerald-100">
+                    <span>© 2026 NutriStudent Inc.</span>
+                    <button onclick="navigateTo('landing')" class="hover:underline flex items-center gap-1 font-semibold">
+                        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                        Back Home
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Form Area -->
+            <div class="md:col-span-7 p-8 md:p-10 flex flex-col justify-center">
+                <!-- LOGIN FORM -->
+                <div id="auth-login-box" class="space-y-5">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Sign In</h1>
+                        <p class="text-slate-500 text-sm mt-1">Welcome back! Please enter your student details.</p>
+                    </div>
+
+                    <form onsubmit="handleAuthSubmit(event, 'login')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Student Email</label>
+                            <input type="email" id="login-email-input" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm transition" placeholder="alex@university.edu" value="alex@university.edu" required/>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="block text-xs font-bold text-slate-700 uppercase">Password</label>
+                                <a href="javascript:void(0)" onclick="alert('Password reset link sent to your registered email.')" class="text-xs text-emerald-600 font-semibold hover:underline">Forgot?</a>
+                            </div>
+                            <input type="password" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm transition" placeholder="••••••••" value="student123" required/>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow-md hover:shadow transition">
+                            Sign In to Dashboard
+                        </button>
+                    </form>
+
+                    <p class="text-center text-sm text-slate-500">
+                        Don't have an account? 
+                        <button onclick="toggleAuthMode('signup')" class="text-emerald-600 font-semibold hover:underline">Create Profile</button>
+                    </p>
+                </div>
+
+                <!-- SIGNUP FORM -->
+                <div id="auth-signup-box" class="space-y-5 hidden">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">
+                            Step 1 of 2
+                        </div>
+                        <h1 class="text-2xl font-bold text-slate-900">Create Account</h1>
+                        <p class="text-slate-500 text-sm mt-0.5">Start tracking your personalized student nutrition.</p>
+                    </div>
+
+                    <form onsubmit="handleAuthSubmit(event, 'signup')" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name</label>
+                                <input type="text" id="signup-name-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="Alex Taylor" value="Alex Taylor" required/>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Student Status</label>
+                                <select id="signup-status-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                                    <option value="hosteller">Hosteller / Mess</option>
+                                    <option value="day-scholar">Day Scholar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">College / University</label>
+                            <input type="text" id="signup-college-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="Your college or university" required/>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">University / Personal Email</label>
+                            <input type="email" id="signup-email-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="alex@university.edu" value="alex@university.edu" required/>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                            <input type="password" id="signup-password-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="At least 6 characters" required/>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md hover:shadow transition flex items-center justify-center gap-2 mt-2">
+                            <span>Continue to Mandatory BMI Setup</span>
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </button>
+                    </form>
+
+                    <p class="text-center text-sm text-slate-500">
+                        Already have an account? 
+                        <button onclick="toggleAuthMode('login')" class="text-emerald-600 font-semibold hover:underline">Sign In</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 3: MANDATORY BMI & HEALTH PROFILE (STEP 2 OF 2 FOR REGISTERED USERS) -->
+    <!-- ========================================================================= -->
+    <div id="view-bmi" class="view-section hidden min-h-screen flex-col flex bg-slate-50">
+        <!-- Top Navigation with Directing Logo -->
+        <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+            <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button onclick="goBack()" class="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition active:scale-95 flex items-center justify-center cursor-pointer mr-1" title="Go Back">
+                        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+                    </button>
+                    <div class="flex items-center space-x-3 cursor-pointer group" onclick="navigateTo('landing')" title="Go to NutriStudent Home">
+                        <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-md group-hover:scale-105 transition shrink-0">N</div>
+                        <span class="text-2xl font-bold tracking-tight text-slate-900">Nutri<span class="text-emerald-600">Student</span></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">lock</span>
+                        Mandatory Profile Step
+                    </span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-4xl mx-auto px-4 py-8 md:py-12 flex-1 w-full">
+            <div class="mb-8 text-center max-w-xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">
+                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                    Step 2 of 3: Health &amp; Nutrition Profile (Mandatory)
+                </div>
+                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Calculate Your Student BMI</h1>
+                <p class="text-slate-500 text-sm mt-2">
+                    To tailor your timetable meal plans, all registered users must complete their BMI profile to calculate accurate daily calorie and macronutrient targets before configuring daily schedule.
+                </p>
+            </div>
+
+            <form onsubmit="handleBmiSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Form Inputs (7 cols) -->
+                <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <!-- Gender Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-2">1. Biological Gender</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="flex flex-col items-center justify-center p-3 border-2 border-emerald-600 bg-emerald-50/50 rounded-xl cursor-pointer spa-gender-option" onclick="setSpaGender('male', this)">
+                                <input type="radio" name="spa_gender" value="male" checked class="hidden"/>
+                                <span class="material-symbols-outlined text-emerald-600 text-2xl mb-1">male</span>
+                                <span class="text-xs font-bold text-slate-800">Male</span>
+                            </label>
+                            <label class="flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 spa-gender-option" onclick="setSpaGender('female', this)">
+                                <input type="radio" name="spa_gender" value="female" class="hidden"/>
+                                <span class="material-symbols-outlined text-slate-600 text-2xl mb-1">female</span>
+                                <span class="text-xs font-bold text-slate-800">Female</span>
+                            </label>
+                            <label class="flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 spa-gender-option" onclick="setSpaGender('other', this)">
+                                <input type="radio" name="spa_gender" value="other" class="hidden"/>
+                                <span class="material-symbols-outlined text-slate-600 text-2xl mb-1">person</span>
+                                <span class="text-xs font-bold text-slate-800">Other</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Age, Height, Weight -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Age</label>
+                            <div class="relative">
+                                <input type="number" id="spa-age" oninput="calculateSpaBMI()" value="20" min="15" max="80" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" required/>
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">yrs</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Height</label>
+                            <div class="relative">
+                                <input type="number" id="spa-height" oninput="calculateSpaBMI()" value="175" min="100" max="250" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" required/>
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">cm</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Weight</label>
+                            <div class="relative">
+                                <input type="number" id="spa-weight" oninput="calculateSpaBMI()" value="68" min="30" max="250" step="0.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800" required/>
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. College Activity Level</label>
+                        <select id="spa-activity" onchange="calculateSpaBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                            <option value="1.2">Sedentary (Mostly studying &amp; computer labs)</option>
+                            <option value="1.375" selected>Lightly Active (Walking across campus daily)</option>
+                            <option value="1.55">Moderately Active (Sports, gym 3-5 days/week)</option>
+                            <option value="1.725">Very Active (College varsity sports or intense training)</option>
+                        </select>
+                    </div>
+
+                    <!-- Nutrition Goal -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">3. Nutrition Goal</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-2 p-3 border-2 border-emerald-600 bg-emerald-50/40 rounded-xl cursor-pointer spa-goal-option" onclick="setSpaGoal('maintain', this)">
+                                <input type="radio" name="spa_goal" value="maintain" checked class="hidden"/>
+                                <span class="text-xs font-bold text-slate-800">Maintain &amp; Energy</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 spa-goal-option" onclick="setSpaGoal('fatloss', this)">
+                                <input type="radio" name="spa_goal" value="fatloss" class="hidden"/>
+                                <span class="text-xs font-bold text-slate-800">Weight Loss</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 spa-goal-option" onclick="setSpaGoal('muscle', this)">
+                                <input type="radio" name="spa_goal" value="muscle" class="hidden"/>
+                                <span class="text-xs font-bold text-slate-800">Muscle Gain</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Restrictions -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Dietary Preference &amp; Allergies</label>
+                        <select id="spa-diet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                            <option value="none">No Restrictions (Standard Cafeteria &amp; Mess)</option>
+                            <option value="veg">Vegetarian</option>
+                            <option value="vegan">Vegan / Plant Based</option>
+                            <option value="nut">Nut Allergy Safe</option>
+                            <option value="diabetic">Diabetes / Low Sugar Diet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Right Real-time BMI Readout (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+                        
+                        <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center justify-between">
+                            <span>Your BMI Score</span>
+                            <span id="spa-bmi-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                Normal (Healthy)
+                            </span>
+                        </h2>
+
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span id="spa-bmi-val" class="text-5xl font-black text-slate-900 tracking-tight">22.2</span>
+                            <span class="text-sm font-bold text-slate-400">kg/m²</span>
+                        </div>
+
+                        <div class="space-y-1.5 mb-6">
+                            <div class="h-3 w-full bg-slate-100 rounded-full flex overflow-hidden p-0.5 gap-0.5">
+                                <div class="h-full bg-blue-400 rounded-l-full w-[25%]" title="Underweight (<18.5)"></div>
+                                <div class="h-full bg-emerald-500 w-[35%]" title="Normal (18.5 - 24.9)"></div>
+                                <div class="h-full bg-amber-400 w-[20%]" title="Overweight (25 - 29.9)"></div>
+                                <div class="h-full bg-rose-500 rounded-r-full w-[20%]" title="Obese (≥30)"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-slate-400 font-semibold px-1">
+                                <span>Under 18.5</span>
+                                <span>18.5 - 24.9</span>
+                                <span>25 - 29.9</span>
+                                <span>30+</span>
+                            </div>
+                        </div>
+
+                        <!-- Target Recommendation Preview -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3 mb-6">
+                            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[16px] text-emerald-600">insights</span>
+                                Calculated Daily Nutrition Targets
+                            </h3>
+                            <div class="flex justify-between items-center border-b border-slate-200/60 pb-2">
+                                <span class="text-xs text-slate-600 font-medium">Daily Calorie Target:</span>
+                                <span id="spa-target-calories" class="text-base font-extrabold text-emerald-700">2,200 kcal</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <span class="text-slate-400 block text-[10px] uppercase font-bold">Protein</span>
+                                    <span id="spa-target-protein" class="font-bold text-slate-800">110g</span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <span class="text-slate-400 block text-[10px] uppercase font-bold">Carbs</span>
+                                    <span id="spa-target-carbs" class="font-bold text-slate-800">250g</span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                                    <span class="text-slate-400 block text-[10px] uppercase font-bold">Fats</span>
+                                    <span id="spa-target-fats" class="font-bold text-slate-800">65g</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                            <span>Save &amp; Continue to Mandatory Schedule Setup (Step 3/3)</span>
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </button>
+                        <p class="text-center text-[11px] text-slate-400 mt-2 font-medium">
+                            Your data is stored securely for campus timetable synchronization.
+                        </p>
+                    </div>
+                </div>
+            </form>
+            <!-- ================= TAB: PROFILE ================= -->
+            <section id="tab-content-profile" class="space-y-6 hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Student Profile</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Profile Details Form -->
+                    <div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/60 p-6">
+                        <h3 class="font-bold text-lg text-on-surface flex items-center gap-2 mb-4">
+                            <span class="material-symbols-outlined text-primary">edit_note</span>
+                            Edit Personal Details
+                        </h3>
+                        <form id="profile-edit-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-on-surface-variant uppercase mb-1">Full Name</label>
+                                <input type="text" id="prof-name" class="w-full px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low focus:bg-white outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-on-surface-variant uppercase mb-1">College/University</label>
+                                <input type="text" id="prof-college" class="w-full px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low focus:bg-white outline-none" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-on-surface-variant uppercase mb-1">Email</label>
+                                    <input type="email" id="prof-email" class="w-full px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low focus:bg-white outline-none" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-on-surface-variant uppercase mb-1">Status</label>
+                                    <select id="prof-status" class="w-full px-3 py-2 rounded-xl border border-outline-variant bg-surface-container-low focus:bg-white outline-none">
+                                        <option value="hosteller">Hosteller / Mess</option>
+                                        <option value="day-scholar">Day Scholar</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-on-primary font-bold py-2.5 rounded-xl mt-2 transition hover:bg-emerald-700">Save Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- BMI Calculator Link -->
+                    <div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/60 p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary">monitor_weight</span>
+                                BMI & Nutrition Goal
+                            </h3>
+                            <p class="text-sm text-on-surface-variant mb-4">Calculate and update your body metrics to recalculate your daily calorie and macronutrient goals.</p>
+                            
+                            <div class="bg-surface-container rounded-xl p-4 space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-on-surface-variant">Calorie Target:</span>
+                                    <span class="font-bold text-primary" id="prof-cal-target">-- kcal</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-on-surface-variant">Protein Target:</span>
+                                    <span class="font-bold text-on-surface" id="prof-protein-target">-- g</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('bmi')" class="w-full bg-secondary-container text-on-secondary-container font-bold py-3 rounded-xl transition hover:opacity-90 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[20px]">calculate</span>
+                            <span>Open BMI Calculator</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 4: MAIN APP SHELL (DASHBOARD, MEAL LOGGER, TRENDS, SCHEDULE) -->
+    <!-- ========================================================================= -->
+    <div id="view-app" class="view-section hidden min-h-screen flex flex-col md:flex-row antialiased">
+        
+        <!-- Mobile Top App Bar -->
+        <header class="md:hidden bg-surface-container-lowest text-primary flex justify-between items-center px-4 w-full h-16 sticky top-0 z-40 border-b border-outline-variant/30 shadow-sm">
+            <!-- Left: Back Button & Directing Logo -->
+            <div class="flex items-center gap-2">
+                <button onclick="goBack()" class="p-1.5 rounded-lg text-primary hover:bg-surface-container transition active:scale-95 cursor-pointer" title="Go Back">
+                    <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+                </button>
+                <div class="flex items-center gap-2 cursor-pointer group" onclick="navigateTo('landing')" title="Go to NutriStudent Home">
+                    <div class="w-8 h-8 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-lg flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition">N</div>
+                    <span class="font-display-lg text-xl text-primary font-bold tracking-tight">NutriStudent</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="alert('Daily Schedule Reminders:\n• 1:15 PM: Lunch before 2:30 PM Algorithms class\n• 4:45 PM: Pre-workout energy snack (Banana & PB Toast)')" class="p-2 hover:bg-surface-container rounded-lg text-primary transition" title="Schedule Reminders">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div onclick="navigateTo('register', 'login')" title="Click to Switch Account" class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm cursor-pointer shadow-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Desktop Side Navigation Bar -->
+        <aside class="hidden md:flex flex-col bg-surface-container-low border-r border-outline-variant/50 shadow-sm h-screen w-64 p-4 sticky top-0 z-40 shrink-0">
+            <!-- Brand Logo Header -->
+            <div class="flex items-center gap-3 py-2 px-1 mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md shrink-0">N</div>
+                <div>
+                    <h1 class="font-display-lg text-lg text-primary font-bold tracking-tight leading-tight">NutriStudent</h1>
+                    <span class="font-label-sm text-[10px] text-secondary uppercase tracking-widest block font-semibold">Healthy Habits</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-1.5 flex-grow">
+                <!-- Dashboard Tab -->
+                <button id="nav-btn-dashboard" onclick="switchAppTab('dashboard')" class="w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01] active:scale-100">
+                    <span class="material-symbols-outlined icon-fill-1 text-[22px]">dashboard</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <!-- Meal Logger Tab -->
+                <button id="nav-btn-meal" onclick="switchAppTab('meal')" class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01] active:scale-100">
+                    <span class="material-symbols-outlined text-[22px]">restaurant</span>
+                    <span>Meal Logger</span>
+                </button>
+
+                <!-- Trends Tab -->
+                <button id="nav-btn-trends" onclick="switchAppTab('trends')" class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01] active:scale-100">
+                    <span class="material-symbols-outlined text-[22px]">insights</span>
+                    <span>Trends</span>
+                </button>
+
+                <!-- Schedule Tab -->
+                <button id="nav-btn-schedule" onclick="switchAppTab('schedule')" class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01] active:scale-100">
+                    <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+                    <span>Schedule</span>
+                </button>
+            </nav>
+
+            <!-- Bottom Action Controls -->
+            <div class="mt-auto space-y-2 pt-4 border-t border-outline-variant/30">
+                <button onclick="switchAppTab('meal')" class="w-full bg-primary hover:bg-tertiary text-on-primary font-semibold text-sm py-3 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    <span>Log Meal</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-8 py-6 pb-24 md:pb-8 overflow-y-auto">
+
+            <!-- ================= TAB: DASHBOARD ================= -->
+            <section id="tab-content-dashboard" class="space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Welcome back, <span id="dash-user-name">Alex</span>! 👋</h2>
+                        </div>
+                        <p class="text-sm text-on-surface-variant mt-1">Let's crush your daily student nutrition and healthy habits today.</p>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <button onclick="window.location.href='profile.html'" class="w-full sm:w-auto bg-secondary-container hover:bg-surface-container-high text-on-secondary-container font-semibold text-sm py-2.5 px-6 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 active:scale-95">
+                            <span class="material-symbols-outlined text-[20px]">person</span>
+                            <span>Profile</span>
+                        </button>
+                        <button onclick="switchAppTab('meal')" class="w-full sm:w-auto bg-primary hover:bg-tertiary text-on-primary font-semibold text-sm py-2.5 px-6 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 active:scale-95">
+                            <span class="material-symbols-outlined text-[20px]">add</span>
+                            <span>Log Meal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bento Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Daily Calorie Goal (Large Card) -->
+                    <div class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/60 p-6 flex flex-col relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-secondary-container"></div>
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">local_fire_department</span>
+                                Daily Calorie Goal
+                            </h3>
+                            <span class="text-xs font-bold text-primary-container bg-primary-container/10 px-3 py-1 rounded-full border border-primary-container/20">On Track</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-8 flex-grow justify-center py-4">
+                            <!-- Circular Progress Ring -->
+                            <div class="relative w-44 h-44 flex items-center justify-center rounded-full bg-surface-container">
+                                <div class="absolute inset-2 bg-surface-container-lowest rounded-full flex flex-col items-center justify-center shadow-inner">
+                                    <span id="calorie-count-val" class="text-3xl font-extrabold text-primary leading-none">1,450</span>
+                                    <span class="text-xs text-on-surface-variant mt-1">/ <span id="dash-goal-target">2,200</span> kcal</span>
+                                </div>
+                                <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                    <circle class="text-surface-container-high" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+                                    <circle id="calorie-ring-circle" class="text-primary transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="283" stroke-dashoffset="95" stroke-width="8"></circle>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col gap-4 w-full sm:w-1/2">
+                                <div class="flex justify-between items-end border-b border-surface-container pb-2">
+                                    <span class="text-sm text-on-surface-variant">Remaining</span>
+                                    <span id="dash-cal-remaining" class="font-bold text-lg text-secondary">750 kcal</span>
+                                </div>
+                                <div class="flex justify-between items-end border-b border-surface-container pb-2">
+                                    <span class="text-sm text-on-surface-variant">Burned (Active)</span>
+                                    <span class="font-bold text-lg text-tertiary-container">320 kcal</span>
+                                </div>
+                                <div class="flex justify-between items-end pb-1">
+                                    <span class="text-sm text-on-surface-variant">Goal Target</span>
+                                    <span id="dash-goal-label" class="font-bold text-sm text-slate-800">2,200 kcal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Tracker (Interactive Card) -->
+                    <div class="col-span-1 md:col-span-4 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/60 p-6 flex flex-col relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-tertiary-container"></div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2">
+                                <span class="material-symbols-outlined text-tertiary-container">water_drop</span>
+                                Hydration
+                            </h3>
+                            <span class="text-xs text-slate-500 font-semibold">250ml/glass</span>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center justify-center py-4 space-y-4">
+                            <div class="text-3xl font-extrabold text-on-surface"><span id="water-glasses-count">4</span> <span class="text-base text-on-surface-variant font-normal">/ 8</span></div>
+                            <span class="text-xs text-on-surface-variant">Glasses Today (<span id="water-ml-count">1,000</span>ml / 2,000ml)</span>
+                            <!-- Visual Glasses -->
+                            <div id="water-bar-container" class="flex gap-2">
+                                <div class="w-5 h-14 bg-tertiary-container rounded-full shadow-sm transition-all"></div>
+                                <div class="w-5 h-14 bg-tertiary-container rounded-full shadow-sm transition-all"></div>
+                                <div class="w-5 h-14 bg-tertiary-container rounded-full shadow-sm transition-all"></div>
+                                <div class="w-5 h-14 bg-tertiary-container rounded-full shadow-sm transition-all"></div>
+                                <div class="w-5 h-14 bg-surface-container rounded-full shadow-inner transition-all"></div>
+                                <div class="w-5 h-14 bg-surface-container rounded-full shadow-inner transition-all"></div>
+                                <div class="w-5 h-14 bg-surface-container rounded-full shadow-inner transition-all"></div>
+                                <div class="w-5 h-14 bg-surface-container rounded-full shadow-inner transition-all"></div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="addWaterGlass()" class="flex-1 border-2 border-secondary text-secondary hover:bg-secondary/10 font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">add</span>
+                                Add (+250ml)
+                            </button>
+                            <button onclick="resetWater()" title="Reset Water" class="p-2.5 border border-slate-200 text-slate-400 hover:text-slate-700 hover:bg-slate-50 rounded-xl transition">
+                                <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Macronutrients Breakdown -->
+                    <div class="col-span-1 md:col-span-6 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/60 p-6 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+                        <h3 class="font-bold text-lg text-on-surface mb-5 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">pie_chart</span>
+                            Macronutrients
+                        </h3>
+                        <div class="space-y-5">
+                            <!-- Carbs -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-semibold text-on-surface">Carbs</span>
+                                    <span id="dash-macro-carbs" class="text-on-surface-variant font-medium">150g / 250g (60%)</span>
+                                </div>
+                                <div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+                                    <div id="dash-bar-carbs" class="bg-gradient-to-r from-tertiary to-primary h-3 rounded-full transition-all duration-500" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <!-- Protein -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-semibold text-on-surface">Protein</span>
+                                    <span id="dash-macro-protein" class="text-on-surface-variant font-medium">80g / 120g (66%)</span>
+                                </div>
+                                <div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+                                    <div id="dash-bar-protein" class="bg-gradient-to-r from-secondary-container to-secondary h-3 rounded-full transition-all duration-500" style="width: 66%"></div>
+                                </div>
+                            </div>
+                            <!-- Fat -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-semibold text-on-surface">Fat</span>
+                                    <span id="dash-macro-fats" class="text-on-surface-variant font-medium">40g / 65g (61%)</span>
+                                </div>
+                                <div class="w-full bg-surface-container rounded-full h-3 overflow-hidden">
+                                    <div id="dash-bar-fats" class="bg-gradient-to-r from-tertiary-container to-inverse-primary h-3 rounded-full transition-all duration-500" style="width: 61%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Logged Meals & Recent Entries Card -->
+                    <div class="col-span-1 md:col-span-6 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/60 p-6 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-emerald-600"></div>
+                        <div class="flex justify-between items-center mb-5">
+                            <h3 class="font-bold text-lg text-on-surface flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600">restaurant</span>
+                                Today's Logged Meals
+                            </h3>
+                            <button onclick="switchAppTab('meal')" class="text-xs font-bold text-primary hover:text-tertiary transition uppercase tracking-wider">+ Add Entry</button>
+                        </div>
+                        <div id="recent-meals-container" class="space-y-3">
+                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/50 transition cursor-pointer" onclick="switchAppTab('meal')">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm shrink-0">
+                                    <span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-semibold text-slate-800 text-sm">Oatmeal with Honey &amp; Banana</h4>
+                                    <p class="text-xs text-slate-500">Breakfast • 08:30 AM</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-bold text-sm text-slate-900 block">280 kcal</span>
+                                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Logged</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 transition cursor-pointer" onclick="switchAppTab('meal')">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                                    <span class="material-symbols-outlined text-[20px]">lunch_dining</span>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-semibold text-slate-900 text-sm">Grilled Chicken Salad</h4>
+                                    <p class="text-xs text-slate-600">Lunch • 01:15 PM</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-bold text-sm text-emerald-900 block">320 kcal</span>
+                                    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Logged</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB: MEAL LOGGER ================= -->
+            <section id="tab-content-meal" class="space-y-6 hidden">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-3">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Log Your Meal</h2>
+                        <p class="text-sm text-on-surface-variant mt-1">Search, scan, or pick preset healthy meals for college students.</p>
+                    </div>
+                    <div class="text-right hidden md:block">
+                        <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Today</span>
+                        <p class="font-bold text-base text-primary" id="current-date-badge">Today</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Search & Meal Form (8 cols) -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Search Bar with Live Autocomplete -->
+                        <div class="relative group w-full">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-600 transition">search</span>
+                            <input id="food-search-input" onkeyup="filterFoodItems()" class="w-full bg-white border border-slate-200 rounded-2xl py-3.5 pl-12 pr-12 text-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition shadow-sm" placeholder="Search: chicken, oats, salad, egg, rice, paneer, apple..." type="text"/>
+                            <button onclick="simulateBarcodeScan()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-100 p-2 rounded-xl text-emerald-700 hover:bg-slate-200 transition" title="Scan Barcode">
+                                <span class="material-symbols-outlined text-[20px]">barcode_scanner</span>
+                            </button>
+
+                            <!-- Quick Suggestion Pills -->
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="text-xs text-slate-500 font-semibold self-center">Popular:</span>
+                                <button type="button" onclick="selectPresetByName('Grilled Chicken Salad')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 rounded-lg transition font-medium">🥗 Chicken Salad</button>
+                                <button type="button" onclick="selectPresetByName('Oatmeal with Honey & Banana')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 rounded-lg transition font-medium">🥣 Oatmeal</button>
+                                <button type="button" onclick="selectPresetByName('Hostel Dal Rice & Veggies')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 rounded-lg transition font-medium">🍛 Dal Rice</button>
+                                <button type="button" onclick="selectPresetByName('Paneer & Veggie Wrap')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 rounded-lg transition font-medium">🌯 Paneer Wrap</button>
+                                <button type="button" onclick="selectPresetByName('Boiled Eggs with Whole Toast')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 px-2.5 py-1 rounded-lg transition font-medium">🍳 Eggs &amp; Toast</button>
+                            </div>
+                            <div id="food-search-results" class="hidden mt-3 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg" role="listbox" aria-label="Food search results"></div>
+                            <p class="mt-2 text-xs text-slate-400">Nutrition values are estimates for the listed serving and can vary by preparation or brand.</p>
+                        </div>
+
+                        <!-- Meal Timing Category Selector -->
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-700 uppercase tracking-wide mb-3">Select Meal Time</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <!-- Breakfast -->
+                                <button type="button" onclick="selectMealCategory('Breakfast')" class="meal-cat-btn bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 hover:border-emerald-600 hover:shadow transition group">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-600 group-hover:scale-105 transition">
+                                        <span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+                                    </div>
+                                    <span class="font-semibold text-xs text-slate-700 group-hover:text-emerald-700">Breakfast</span>
+                                </button>
+                                <!-- Lunch (Selected by default) -->
+                                <button type="button" onclick="selectMealCategory('Lunch')" class="meal-cat-btn bg-white border-2 border-emerald-600 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 shadow-sm transition group active-cat">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center transition">
+                                        <span class="material-symbols-outlined text-[20px] icon-fill-1">lunch_dining</span>
+                                    </div>
+                                    <span class="font-bold text-xs text-emerald-700">Lunch</span>
+                                </button>
+                                <!-- Dinner -->
+                                <button type="button" onclick="selectMealCategory('Dinner')" class="meal-cat-btn bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 hover:border-emerald-600 hover:shadow transition group">
+                                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 group-hover:scale-105 transition">
+                                        <span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+                                    </div>
+                                    <span class="font-semibold text-xs text-slate-700 group-hover:text-emerald-700">Dinner</span>
+                                </button>
+                                <!-- Snacks -->
+                                <button type="button" onclick="selectMealCategory('Snacks')" class="meal-cat-btn bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 hover:border-emerald-600 hover:shadow transition group">
+                                    <div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 group-hover:scale-105 transition">
+                                        <span class="material-symbols-outlined text-[20px]">icecream</span>
+                                    </div>
+                                    <span class="font-semibold text-xs text-slate-700 group-hover:text-emerald-700">Snacks</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Food Item Preview Card -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-5">
+                                <div>
+                                    <h3 id="preview-food-name" class="font-bold text-lg text-slate-900">Grilled Chicken Salad</h3>
+                                    <p id="preview-food-desc" class="text-xs text-slate-500">1 bowl (350g) • Campus Cafeteria Healthy Menu</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span id="preview-badge-1" class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-full border border-emerald-200">High Protein</span>
+                                    <span id="preview-badge-2" class="px-2.5 py-1 bg-blue-50 text-blue-700 font-bold text-xs rounded-full border border-blue-200">Low Carb</span>
+                                </div>
+                            </div>
+
+                            <!-- Nutrition Values Grid -->
+                            <div class="grid grid-cols-4 gap-3 mb-6">
+                                <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <p id="preview-kcal" class="text-xl font-extrabold text-slate-900">320</p>
+                                    <p class="text-[11px] font-bold text-slate-500 uppercase">Kcal</p>
+                                </div>
+                                <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <p id="preview-protein" class="text-xl font-extrabold text-slate-900">42g</p>
+                                    <p class="text-[11px] font-bold text-slate-500 uppercase">Protein</p>
+                                </div>
+                                <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <p id="preview-carbs" class="text-xl font-extrabold text-slate-900">12g</p>
+                                    <p class="text-[11px] font-bold text-slate-500 uppercase">Carbs</p>
+                                </div>
+                                <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                    <p id="preview-fat" class="text-xl font-extrabold text-slate-900">14g</p>
+                                    <p class="text-[11px] font-bold text-slate-500 uppercase">Fat</p>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onclick="resetMealForm()" class="px-5 py-2.5 border border-slate-200 text-slate-600 font-semibold text-sm rounded-xl hover:bg-slate-50 transition">Reset</button>
+                                <button type="button" onclick="logCurrentMeal()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-md hover:shadow transition flex items-center gap-2 active:scale-95">
+                                    <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    <span id="btn-add-meal-text">Add to Lunch</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Daily Logged Progress (4 cols) -->
+                    <div class="lg:col-span-4">
+                        <div class="glass-card rounded-2xl p-6 shadow-sm sticky top-20">
+                            <h3 class="font-bold text-lg text-slate-900 mb-5 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600">analytics</span>
+                                Logged Today
+                            </h3>
+
+                            <!-- Calories SVG Ring -->
+                            <div class="flex flex-col items-center justify-center mb-6 relative py-2">
+                                <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
+                                    <circle class="text-slate-100" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="9"></circle>
+                                    <circle id="meal-ring-circle" class="text-emerald-500 transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="264" stroke-dashoffset="90" stroke-width="9"></circle>
+                                </svg>
+                                <div class="absolute flex flex-col items-center justify-center">
+                                    <span id="meal-view-kcal" class="text-2xl font-black text-slate-900">1,450</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">/ <span id="meal-view-target">2,200</span> kcal</span>
+                                </div>
+                            </div>
+
+                            <!-- Macro Bars -->
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                        <span>Protein</span>
+                                        <span id="meal-view-prot-text" class="text-slate-500">80g / 110g</span>
+                                    </div>
+                                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="meal-bar-protein" class="h-full bg-emerald-500 w-[72%] rounded-full transition-all duration-500"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                        <span>Carbs</span>
+                                        <span id="meal-view-carb-text" class="text-slate-500">150g / 250g</span>
+                                    </div>
+                                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="meal-bar-carbs" class="h-full bg-orange-400 w-[60%] rounded-full transition-all duration-500"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                        <span>Fat</span>
+                                        <span id="meal-view-fat-text" class="text-slate-500">40g / 65g</span>
+                                    </div>
+                                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="meal-bar-fats" class="h-full bg-blue-400 w-[61%] rounded-full transition-all duration-500"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-3.5 bg-emerald-50 rounded-xl border border-emerald-200/60 flex items-start gap-2.5">
+                                <span class="material-symbols-outlined text-emerald-700 text-[20px] mt-0.5">celebration</span>
+                                <p class="text-xs text-emerald-900 leading-snug">Great job! You're on track to hit your nutrition targets today.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB: TRENDS ================= -->
+            <section id="tab-content-trends" class="space-y-6 hidden">
+                <!-- Header & Filters -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Nutrition Trends</h2>
+                        <p class="text-sm text-on-surface-variant mt-1">Visualize your nutritional journey and discover actionable health insights.</p>
+                    </div>
+                    <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl border border-outline-variant/60">
+                        <button type="button" onclick="setTimeframeFilter('weekly', this)" class="trend-timeframe-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant hover:bg-surface-container transition">Weekly</button>
+                        <button type="button" onclick="setTimeframeFilter('monthly', this)" class="trend-timeframe-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-primary shadow-sm border border-outline-variant/50">Monthly</button>
+                        <button type="button" onclick="setTimeframeFilter('yearly', this)" class="trend-timeframe-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant hover:bg-surface-container transition">Yearly</button>
+                    </div>
+                </div>
+
+                <!-- Bento Grid Layout -->
+                <div class="bento-grid">
+                    <!-- Insight Card 1 -->
+                    <div class="col-span-12 md:col-span-4 glass-card rounded-2xl p-5 flex items-start gap-3.5 hover:-translate-y-0.5 transition shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined icon-fill-1 text-[22px]">local_fire_department</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-900 mb-1">On Fire! 🔥</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">You've hit your protein goal 5 days in a row! Muscle repair is optimal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Insight Card 2 -->
+                    <div class="col-span-12 md:col-span-4 glass-card rounded-2xl p-5 flex items-start gap-3.5 hover:-translate-y-0.5 transition shadow-sm border-t-4 border-t-emerald-500">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined icon-fill-1 text-[22px]">water_drop</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-900 mb-1">Hydration Hero 💧</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Averaging 2.2L a day this week. Energy levels are well supported.</p>
+                        </div>
+                    </div>
+
+                    <!-- Insight Card 3 -->
+                    <div class="col-span-12 md:col-span-4 glass-card rounded-2xl p-5 flex items-start gap-3.5 hover:-translate-y-0.5 transition shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[22px]">warning</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-900 mb-1">Sugar Spike Alert</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Sugar intake was 15% above target on weekends. Keep an eye on late study snacks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Calorie Trend Chart (8 cols) -->
+                    <div class="col-span-12 md:col-span-8 glass-card rounded-2xl p-6 flex flex-col justify-between min-h-[320px] shadow-sm">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900">Caloric Intake vs. Target</h3>
+                                <p id="trend-timeframe-sub" class="text-xs text-slate-500">Monthly Overview (kcal / week)</p>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-400">timeline</span>
+                        </div>
+
+                        <!-- Dynamic Bar Chart -->
+                        <div id="trend-chart-bars" class="flex items-end justify-between gap-4 h-48 pt-6 relative">
+                            <!-- Target Line -->
+                            <div class="absolute w-full h-[1px] border-b border-dashed border-orange-400 top-16 z-0 flex items-center">
+                                <span class="text-[10px] font-bold text-orange-600 absolute right-2 -top-4 bg-white px-1.5 rounded">Daily Goal: <span id="trend-goal-label">2,200</span> kcal</span>
+                            </div>
+                            <!-- Bar 1 -->
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-36 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 h-[80%] rounded-t-lg"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">Week 1</span>
+                            </div>
+                            <!-- Bar 2 -->
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-44 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 h-[100%] rounded-t-lg"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">Week 2</span>
+                            </div>
+                            <!-- Bar 3 -->
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-28 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 h-[90%] rounded-t-lg"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">Week 3</span>
+                            </div>
+                            <!-- Bar 4 -->
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-48 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-rose-500 h-[100%] rounded-t-lg opacity-40"></div>
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 h-[85%] rounded-t-lg"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">Week 4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Micronutrient Rings (4 cols) -->
+                    <div class="col-span-12 md:col-span-4 glass-card rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-sm">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                            <h3 class="font-bold text-base text-slate-900">Key Micronutrients</h3>
+                            <span class="material-symbols-outlined text-slate-400">pie_chart</span>
+                        </div>
+
+                        <!-- Progress Items -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-800">Iron</span>
+                                    <span class="text-slate-500">85% (15mg/18mg)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-emerald-600 to-teal-400 h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-800">Vitamin C</span>
+                                    <span class="text-slate-500">110% (100mg/90mg)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-teal-500 to-emerald-400 h-2.5 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-800">Calcium</span>
+                                    <span class="text-slate-500">40% (400mg/1000mg)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-orange-400 h-2.5 rounded-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50/80 p-3.5 rounded-xl flex gap-3 items-center border border-emerald-100">
+                            <span class="material-symbols-outlined text-emerald-700 text-[20px]">lightbulb</span>
+                            <p class="text-xs text-emerald-900 leading-tight">Focus on dark leafy greens and yogurt to boost calcium intake.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB: DAILY STUDENT SCHEDULE (NEW) ================= -->
+            <!-- ================= TAB: DAILY STUDENT SCHEDULE ================= -->
+            <section id="tab-content-schedule" class="space-y-6 hidden">
+                <!-- Dynamic 7-Day Lock & Mandatory Weekly Reschedule Banner -->
+                <div id="spa-lock-status-banner"></div>
+
+                <!-- Header & Controls -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-1.5">
+                            <span class="material-symbols-outlined text-[15px]">calendar_month</span>
+                            <span id="spa-schedule-cycle-badge">7-Day Consistency Routine</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Daily Student Schedule</h2>
+                        <p class="text-sm text-on-surface-variant mt-0.5">Classes, energy snack windows, cafeteria lunch, and gym slots.</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                        <button type="button" id="btn-add-slot-spa" onclick="handleSpaAddSlotClick()" class="bg-primary hover:bg-tertiary text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                            <span class="material-symbols-outlined text-[18px]">add</span>
+                            <span>Add Activity Slot</span>
+                        </button>
+                        <button type="button" id="btn-save-schedule-spa" onclick="saveSpaSchedule()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                            <span class="material-symbols-outlined text-[18px] text-emerald-400">lock</span>
+                            <span id="btn-save-schedule-spa-text">Lock &amp; Save Schedule</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Presets & Filter Bar -->
+                <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Presets:</span>
+                        <button type="button" onclick="loadSpaPresetSchedule('college')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition active:scale-95">
+                            🎓 College Timetable
+                        </button>
+                        <button type="button" onclick="loadSpaPresetSchedule('exam')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition active:scale-95">
+                            📖 Exam Day
+                        </button>
+                        <button type="button" onclick="loadSpaPresetSchedule('fitness')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition active:scale-95">
+                            💪 Gym Day
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-medium">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Auto-saved locally</span>
+                    </div>
+                </div>
+
+                <!-- Editable / Locked Schedule Cards Container -->
+                <div id="spa-schedule-container" class="space-y-4">
+                    <!-- Dynamic cards rendered via JS -->
+                </div>
+
+                <!-- Specific Date Schedule Modification Confirmation Modal -->
+                <div id="schedule-confirmation-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+                    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">
+                                <span class="material-symbols-outlined text-2xl">warning</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 leading-tight">Confirm Mid-Week Schedule Modification</h3>
+                                <p class="text-xs text-slate-500 mt-1">Your timetable is locked for a 7-day consistency cycle. Modifying your daily schedule early requires user confirmation for a specific date.</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="confirmSpecificDateOverride(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Specific Date to Modify</label>
+                                <input type="date" id="modal-override-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800"/>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Reason for Academic / Timetable Change</label>
+                                <select id="modal-override-reason" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                                    <option value="University Exam / Test Schedule Shift">University Exam / Test Schedule Shift</option>
+                                    <option value="Practical Lab or Class Rescheduled">Practical Lab or Class Rescheduled</option>
+                                    <option value="Campus Sports / Cultural Event">Campus Sports / Cultural Event</option>
+                                    <option value="Doctor / Health Appointment">Doctor / Health Appointment</option>
+                                    <option value="Personal Study & Revision Leave">Personal Study &amp; Revision Leave</option>
+                                    <option value="Other Academic Routine Change">Other Academic Routine Change</option>
+                                </select>
+                            </div>
+
+                            <div class="p-3.5 bg-amber-50 rounded-2xl border border-amber-200/80 flex items-start gap-3">
+                                <input type="checkbox" id="modal-override-agree" required class="mt-1 rounded text-emerald-600 focus:ring-emerald-500 h-4 w-4 border-slate-300"/>
+                                <label for="modal-override-agree" class="text-xs text-amber-900 leading-snug cursor-pointer select-none">
+                                    <strong>I confirm this schedule adjustment</strong> for the specified date. I understand that this will adapt my nutrition and hydration reminders for that day.
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                                <button type="button" onclick="closeSpecificDateModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">Cancel</button>
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px]">lock_open</span>
+                                    <span>Confirm &amp; Unlock for Date</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 shadow-lg">
+            <!-- Home / Dashboard -->
+            <button id="mobile-nav-dashboard" onclick="switchAppTab('dashboard')" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition">
+                <span class="material-symbols-outlined icon-fill-1 text-[22px]">home</span>
+                <span class="text-[10px] font-bold mt-0.5">Home</span>
+            </button>
+            <!-- Log -->
+            <button id="mobile-nav-meal" onclick="switchAppTab('meal')" class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition">
+                <span class="material-symbols-outlined text-[22px]">add_circle</span>
+                <span class="text-[10px] font-semibold mt-0.5">Log</span>
+            </button>
+            <!-- Trends -->
+            <button id="mobile-nav-trends" onclick="switchAppTab('trends')" class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition">
+                <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+                <span class="text-[10px] font-semibold mt-0.5">Trends</span>
+            </button>
+            <!-- Schedule (NEW) -->
+            <button id="mobile-nav-schedule" onclick="switchAppTab('schedule')" class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition">
+                <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+                <span class="text-[10px] font-semibold mt-0.5">Schedule</span>
+            </button>
+        </nav>
+    </div>
+
+    
+    <!-- ========================================================================= -->
+    <!-- INTERACTION CONTROLLER SCRIPT (WITH FULL MONGODB REST API INTEGRATION) -->
+    <!-- ========================================================================= -->
+    <script>
+        // API Base URL (Relative for Flask / Node server)
+        const API_BASE = window.location.origin;
+
+        // Store user state
+        let currentUser = {
+            name: 'Alex Mercer',
+            email: 'student@campus.edu',
+            department: 'Computer Science & Engineering',
+            year: '3rd Year',
+            semester: '6th Semester',
+            calorieGoal: 2400,
+            proteinGoal: 140,
+            carbsGoal: 280,
+            fatGoal: 65,
+            consumedCalories: 0,
+            consumedProtein: 0,
+            consumedCarbs: 0,
+            consumedFat: 0,
+            bmi: 22.9,
+            bmiCategory: 'Normal weight',
+            hasCompletedBmi: true
+        };
+
+        let userMealsList = [];
+        let waterGlasses = 0;
+        let pendingSignup = null;
+        let authToken = sessionStorage.getItem('nutristudent_token');
+        let selectedFoodId = null;
+
+        // Load all User Data from MongoDB API
+        async function loadUserDataFromDB(email) {
+            const targetEmail = email || currentUser.email;
+            try {
+                // 1. Fetch User Profile
+                const profileRes = await fetch(`${API_BASE}/api/user/profile?email=${encodeURIComponent(targetEmail)}`);
+                if (profileRes.ok) {
+                    const pData = await profileRes.json();
+                    if (pData.user) {
+                        const u = pData.user;
+                        currentUser.name = u.name || currentUser.name;
+                        currentUser.email = u.email || currentUser.email;
+                        currentUser.department = u.department || currentUser.department;
+                        currentUser.year = u.year || currentUser.year;
+                        currentUser.calorieGoal = u.daily_calorie_target || currentUser.calorieGoal;
+                        currentUser.proteinGoal = u.daily_protein_target || currentUser.proteinGoal;
+                        currentUser.carbsGoal = u.daily_carbs_target || currentUser.carbsGoal;
+                        currentUser.fatGoal = u.daily_fats_target || currentUser.fatGoal;
+                        currentUser.bmi = u.bmi || currentUser.bmi;
+                        currentUser.bmiCategory = u.bmi_category || 'Normal weight';
+                        currentUser.hasCompletedBmi = true;
+
+                        const nameElem = document.getElementById('dash-user-name');
+                        if (nameElem) nameElem.textContent = currentUser.name;
+                    }
+                }
+
+                // 2. Fetch Logged Meals
+                const todayStr = new Date().toISOString().split('T')[0];
+                const mealsRes = await fetch(`${API_BASE}/api/meals?email=${encodeURIComponent(targetEmail)}&date=${todayStr}`);
+                if (mealsRes.ok) {
+                    const mData = await mealsRes.json();
+                    userMealsList = mData.meals || [];
+                    
+                    // Update consumed sums
+                    const totals = mData.totals || {};
+                    currentUser.consumedCalories = totals.calories || 0;
+                    currentUser.consumedProtein = totals.protein || 0;
+                    currentUser.consumedCarbs = totals.carbs || 0;
+                    currentUser.consumedFat = totals.fats || 0;
+
+                    renderRecentMealsFromDB();
+                }
+
+                // 3. Fetch Water Intake
+                const waterRes = await fetch(`${API_BASE}/api/water?email=${encodeURIComponent(targetEmail)}&date=${todayStr}`);
+                if (waterRes.ok) {
+                    const wData = await waterRes.json();
+                    waterGlasses = wData.water ? (wData.water.glasses || 0) : 0;
+                    updateWaterUI();
+                }
+
+                // 4. Fetch Schedule
+                const schedRes = await fetch(`${API_BASE}/api/schedule?email=${encodeURIComponent(targetEmail)}&day=Monday`);
+                if (schedRes.ok) {
+                    const sData = await schedRes.json();
+                    if (sData.slots && sData.slots.length > 0) {
+                        currentSpaSchedule = sData.slots;
+                        renderSpaScheduleCards();
+                    }
+                }
+
+                updateDashboardDisplay();
+            } catch (err) {
+                console.log("Error loading user data from MongoDB API:", err);
+            }
+        }
+
+        function renderRecentMealsFromDB() {
+            const recentContainer = document.getElementById('recent-meals-container');
+            if (!recentContainer) return;
+
+            if (userMealsList.length === 0) {
+                recentContainer.innerHTML = `
+                    <div class="text-center py-6 text-slate-400 text-xs font-semibold">
+                        No meals logged yet today. Click "Log Meal" to add one!
+                    </div>
+                `;
+                return;
+            }
+
+            recentContainer.innerHTML = userMealsList.map(meal => `
+                <div class="flex items-center justify-between gap-3.5 p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-200 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shrink-0 font-bold shadow-sm">
+                            <span class="material-symbols-outlined text-[20px]">restaurant</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm leading-tight">${escapeHtml(meal.name)}</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(meal.meal_type || 'Meal')} • ${escapeHtml(meal.time || 'Today')}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <span class="font-bold text-sm text-slate-900 block">${meal.calories} kcal</span>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">P: ${meal.protein || 0}g</span>
+                        </div>
+                        <button onclick="deleteMealFromDB('${meal._id}')" class="text-slate-300 hover:text-rose-600 p-1.5 rounded-lg transition" title="Delete from MongoDB">
+                            <span class="material-symbols-outlined text-[18px]">delete</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteMealFromDB(mealId) {
+            try {
+                const res = await fetch(`${API_BASE}/api/meals/${mealId}?email=${encodeURIComponent(currentUser.email)}`, {
+                    method: 'DELETE'
+                });
+                if (res.ok) {
+                    await loadUserDataFromDB();
+                }
+            } catch (err) {
+                alert(`Error deleting meal: ${err.message}`);
+            }
+        }
+
+        // View Navigation History Stack
+        let viewHistoryStack = [];
+        let currentActiveView = 'landing';
+
+        function navigateTo(view, subOption, isBack = false) {
+            if (!isBack && view !== currentActiveView) {
+                viewHistoryStack.push(currentActiveView);
+            }
+            currentActiveView = view;
+
+            const landingView = document.getElementById('view-landing');
+            const registerView = document.getElementById('view-register');
+            const bmiView = document.getElementById('view-bmi');
+            const appView = document.getElementById('view-app');
+
+            landingView.classList.add('hidden');
+            registerView.classList.add('hidden');
+            bmiView.classList.add('hidden');
+            appView.classList.add('hidden');
+
+            if (view === 'landing') {
+                landingView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (view === 'register') {
+                registerView.classList.remove('hidden');
+                if (subOption) toggleAuthMode(subOption);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (view === 'bmi') {
+                bmiView.classList.remove('hidden');
+                calculateSpaBMI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (view === 'app') {
+                appView.classList.remove('hidden');
+                if (subOption) switchAppTab(subOption);
+                else switchAppTab('dashboard');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function goBack() {
+            if (viewHistoryStack.length > 0) {
+                const prevView = viewHistoryStack.pop();
+                navigateTo(prevView, null, true);
+            } else {
+                navigateTo('landing', null, true);
+            }
+        }
+
+        function toggleAuthMode(mode) {
+            const loginBox = document.getElementById('auth-login-box');
+            const signupBox = document.getElementById('auth-signup-box');
+            if (mode === 'signup') {
+                loginBox.classList.add('hidden');
+                signupBox.classList.remove('hidden');
+            } else {
+                signupBox.classList.add('hidden');
+                loginBox.classList.remove('hidden');
+            }
+        }
+
+        // Handle Auth Form Submission with MongoDB API
+        async function handleAuthSubmit(event, mode) {
+            event.preventDefault();
+            if (mode === 'login') {
+                const emailInput = document.getElementById('login-email-input').value.trim();
+                const passInput = document.getElementById('login-password-input')?.value || 'password123';
+                try {
+                    const res = await fetch(`${API_BASE}/api/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: emailInput, password: passInput })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.user) {
+                        authToken = data.token;
+                        sessionStorage.setItem('nutristudent_token', authToken);
+                        currentUser.email = data.user.email;
+                        currentUser.name = data.user.name;
+                        await loadUserDataFromDB(currentUser.email);
+                        navigateTo('app', 'dashboard');
+                    } else {
+                        alert(data.message || 'Login failed. Please check your email.');
+                    }
+                } catch (err) {
+                    currentUser.email = emailInput;
+                    const extractedName = emailInput.split('@')[0];
+                    currentUser.name = extractedName.charAt(0).toUpperCase() + extractedName.slice(1);
+                    document.getElementById('dash-user-name').textContent = currentUser.name;
+                    navigateTo('app', 'dashboard');
+                }
+            } else {
+                const nameInput = document.getElementById('signup-name-input').value.trim();
+                const emailInput = document.getElementById('signup-email-input').value.trim();
+                const passwordInput = document.getElementById('signup-password-input').value;
+                const collegeInput = document.getElementById('signup-college-input').value.trim();
+                const statusInput = document.getElementById('signup-status-input')?.value || 'hosteller';
+
+                pendingSignup = {
+                    name: nameInput,
+                    email: emailInput,
+                    password: passwordInput,
+                    college: collegeInput,
+                    status: statusInput
+                };
+                currentUser.name = nameInput;
+                currentUser.email = emailInput;
+                currentUser.college = collegeInput;
+                currentUser.status = statusInput;
+                navigateTo('bmi');
+            }
+        }
+
+        // BMI Calculation Logic
+        let spaGender = 'male';
+        let spaGoal = 'maintain';
+
+        function setSpaGender(gender, element) {
+            spaGender = gender;
+            document.querySelectorAll('.spa-gender-option').forEach(el => {
+                el.className = 'flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 spa-gender-option';
+                const icon = el.querySelector('.material-symbols-outlined');
+                if (icon) icon.className = 'material-symbols-outlined text-slate-600 text-2xl mb-1';
+            });
+            element.className = 'flex flex-col items-center justify-center p-3 border-2 border-emerald-600 bg-emerald-50/50 rounded-xl cursor-pointer spa-gender-option';
+            const activeIcon = element.querySelector('.material-symbols-outlined');
+            if (activeIcon) activeIcon.className = 'material-symbols-outlined text-emerald-600 text-2xl mb-1';
+            calculateSpaBMI();
+        }
+
+        function setSpaGoal(goal, element) {
+            spaGoal = goal;
+            document.querySelectorAll('.spa-goal-option').forEach(el => {
+                el.className = 'flex items-center gap-2 p-3 border-2 border-slate-200 rounded-xl cursor-pointer hover:border-emerald-300 spa-goal-option';
+            });
+            element.className = 'flex items-center gap-2 p-3 border-2 border-emerald-600 bg-emerald-50/40 rounded-xl cursor-pointer spa-goal-option';
+            calculateSpaBMI();
+        }
+
+        function calculateSpaBMI() {
+            const age = parseFloat(document.getElementById('spa-age')?.value) || 20;
+            const height = parseFloat(document.getElementById('spa-height')?.value) || 175;
+            const weight = parseFloat(document.getElementById('spa-weight')?.value) || 68;
+            const activity = parseFloat(document.getElementById('spa-activity')?.value) || 1.375;
+
+            if (height > 0 && weight > 0) {
+                const heightM = height / 100;
+                const bmi = (weight / (heightM * heightM)).toFixed(1);
+                currentUser.bmi = bmi;
+                
+                const bmiValElem = document.getElementById('spa-bmi-val');
+                const badge = document.getElementById('spa-bmi-badge');
+                if (bmiValElem) bmiValElem.textContent = bmi;
+
+                if (badge) {
+                    if (bmi < 18.5) {
+                        badge.textContent = 'Underweight';
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800 border border-blue-200';
+                    } else if (bmi <= 24.9) {
+                        badge.textContent = 'Normal (Healthy)';
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                    } else if (bmi <= 29.9) {
+                        badge.textContent = 'Overweight';
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200';
+                    } else {
+                        badge.textContent = 'Obese';
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
+                    }
+                }
+
+                let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+                if (spaGender === 'male') bmr += 5;
+                else bmr -= 161;
+
+                let tdee = bmr * activity;
+                if (spaGoal === 'fatloss') tdee -= 400;
+                if (spaGoal === 'muscle') tdee += 350;
+
+                const targetCal = Math.round(tdee);
+                const proteinGrams = Math.round(weight * (spaGoal === 'muscle' ? 2.0 : 1.6));
+                const fatGrams = Math.round((targetCal * 0.25) / 9);
+                const carbGrams = Math.round((targetCal - (proteinGrams * 4) - (fatGrams * 9)) / 4);
+
+                currentUser.calorieGoal = targetCal;
+                currentUser.proteinGoal = proteinGrams;
+                currentUser.carbsGoal = carbGrams;
+                currentUser.fatGoal = fatGrams;
+
+                const calTargetElem = document.getElementById('spa-target-calories');
+                const protElem = document.getElementById('spa-target-protein');
+                const carbsElem = document.getElementById('spa-target-carbs');
+                const fatsElem = document.getElementById('spa-target-fats');
+
+                if (calTargetElem) calTargetElem.textContent = targetCal.toLocaleString() + ' kcal';
+                if (protElem) protElem.textContent = proteinGrams + 'g';
+                if (carbsElem) carbsElem.textContent = carbGrams + 'g';
+                if (fatsElem) fatsElem.textContent = fatGrams + 'g';
+            }
+        }
+
+        async function handleBmiSubmit(e) {
+            e.preventDefault();
+            if (!pendingSignup) {
+                alert('Please create your account before submitting the BMI profile.');
+                navigateTo('register', 'signup');
+                return;
+            }
+
+            const age = parseFloat(document.getElementById('spa-age')?.value) || 20;
+            const height = parseFloat(document.getElementById('spa-height')?.value) || 175;
+            const weight = parseFloat(document.getElementById('spa-weight')?.value) || 68;
+            const activityLevelByFactor = {
+                '1.2': 'sedentary',
+                '1.375': 'light',
+                '1.55': 'moderate',
+                '1.725': 'very_active'
+            };
+            const fitnessGoalBySelection = {
+                maintain: 'maintain_weight',
+                fatloss: 'fat_loss',
+                muscle: 'muscle_gain'
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ...pendingSignup,
+                        age,
+                        height,
+                        weight,
+                        gender: spaGender,
+                        activityLevel: activityLevelByFactor[document.getElementById('spa-activity').value],
+                        fitnessGoal: fitnessGoalBySelection[spaGoal],
+                        isVegetarian: ['veg', 'vegan'].includes(document.getElementById('spa-diet').value)
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert(data.message || 'Account registration failed. Please check your details and try again.');
+                    return;
+                }
+
+                currentUser.name = data.user.name;
+                currentUser.email = data.user.email;
+                currentUser.college = data.user.college;
+                authToken = data.token;
+                sessionStorage.setItem('nutristudent_token', authToken);
+                pendingSignup = null;
+            } catch (err) {
+                alert(`Could not save your account. Check that the backend and MongoDB are running, then try again.\n\n${err.message}`);
+                return;
+            }
+
+            currentUser.hasCompletedBmi = true;
+            updateDashboardDisplay();
+            alert(`🎉 Step 2 Complete! Your personalized daily target of ${currentUser.calorieGoal.toLocaleString()} kcal has been saved to MongoDB.
+
+Now opening Step 3: Mandatory Daily Student Schedule & Timetable Setup.`);
+            navigateTo('app', 'schedule');
+        }
+
+        function updateDashboardDisplay() {
+            const goalTargetElem = document.getElementById('dash-goal-target');
+            const goalLabelElem = document.getElementById('dash-goal-label');
+            const trendGoalElem = document.getElementById('trend-goal-label');
+            const mealViewTargetElem = document.getElementById('meal-view-target');
+            
+            if (goalTargetElem) goalTargetElem.textContent = currentUser.calorieGoal.toLocaleString();
+            if (goalLabelElem) goalLabelElem.textContent = currentUser.calorieGoal.toLocaleString() + ' kcal';
+            if (trendGoalElem) trendGoalElem.textContent = currentUser.calorieGoal.toLocaleString();
+            if (mealViewTargetElem) mealViewTargetElem.textContent = currentUser.calorieGoal.toLocaleString();
+
+            const calValElem = document.getElementById('calorie-count-val');
+            const mealViewKcalElem = document.getElementById('meal-view-kcal');
+            if (calValElem) calValElem.textContent = currentUser.consumedCalories.toLocaleString();
+            if (mealViewKcalElem) mealViewKcalElem.textContent = currentUser.consumedCalories.toLocaleString();
+
+            const remaining = Math.max(0, currentUser.calorieGoal - currentUser.consumedCalories);
+            const remainingElem = document.getElementById('dash-cal-remaining');
+            if (remainingElem) remainingElem.textContent = remaining.toLocaleString() + ' kcal';
+
+            // Circular Ring update
+            const ring = document.getElementById('calorie-ring-circle');
+            if (ring) {
+                const fraction = Math.min(1.0, currentUser.consumedCalories / currentUser.calorieGoal);
+                const offset = Math.round(283 * (1 - fraction));
+                ring.setAttribute('stroke-dashoffset', offset);
+            }
+
+            // Macro percent strings & bar widths
+            const pPct = Math.min(100, Math.round((currentUser.consumedProtein / currentUser.proteinGoal) * 100));
+            const cPct = Math.min(100, Math.round((currentUser.consumedCarbs / currentUser.carbsGoal) * 100));
+            const fPct = Math.min(100, Math.round((currentUser.consumedFat / currentUser.fatGoal) * 100));
+
+            const dashP = document.getElementById('dash-macro-protein');
+            const dashC = document.getElementById('dash-macro-carbs');
+            const dashF = document.getElementById('dash-macro-fats');
+            if (dashP) dashP.textContent = `${currentUser.consumedProtein}g / ${currentUser.proteinGoal}g (${pPct}%)`;
+            if (dashC) dashC.textContent = `${currentUser.consumedCarbs}g / ${currentUser.carbsGoal}g (${cPct}%)`;
+            if (dashF) dashF.textContent = `${currentUser.consumedFat}g / ${currentUser.fatGoal}g (${fPct}%)`;
+
+            const barP = document.getElementById('dash-bar-protein');
+            const barC = document.getElementById('dash-bar-carbs');
+            const barF = document.getElementById('dash-bar-fats');
+            if (barP) barP.style.width = pPct + '%';
+            if (barC) barC.style.width = cPct + '%';
+            if (barF) barF.style.width = fPct + '%';
+
+            // Meal logger sidebar macro texts
+            const mProtText = document.getElementById('meal-view-prot-text');
+            const mCarbText = document.getElementById('meal-view-carb-text');
+            const mFatText = document.getElementById('meal-view-fat-text');
+            if (mProtText) mProtText.textContent = `${currentUser.consumedProtein}g / ${currentUser.proteinGoal}g`;
+            if (mCarbText) mCarbText.textContent = `${currentUser.consumedCarbs}g / ${currentUser.carbsGoal}g`;
+            if (mFatText) mFatText.textContent = `${currentUser.consumedFat}g / ${currentUser.fatGoal}g`;
+
+            const mBarP = document.getElementById('meal-bar-protein');
+            const mBarC = document.getElementById('meal-bar-carbs');
+            const mBarF = document.getElementById('meal-bar-fats');
+            if (mBarP) mBarP.style.width = pPct + '%';
+            if (mBarC) mBarC.style.width = cPct + '%';
+            if (mBarF) mBarF.style.width = fPct + '%';
+        }
+
+        // App Internal Tab Switching
+        function switchAppTab(tab) {
+            const tabDashboard = document.getElementById('tab-content-dashboard');
+            const tabMeal = document.getElementById('tab-content-meal');
+            const tabTrends = document.getElementById('tab-content-trends');
+            const tabSchedule = document.getElementById('tab-content-schedule');
+            const tabProfile = document.getElementById('tab-content-profile');
+
+            const navBtnDash = document.getElementById('nav-btn-dashboard');
+            const navBtnMeal = document.getElementById('nav-btn-meal');
+            const navBtnTrends = document.getElementById('nav-btn-trends');
+            const navBtnSchedule = document.getElementById('nav-btn-schedule');
+            const navBtnProfile = document.getElementById('nav-btn-profile');
+
+            const mobBtnDash = document.getElementById('mobile-nav-dashboard');
+            const mobBtnMeal = document.getElementById('mobile-nav-meal');
+            const mobBtnTrends = document.getElementById('mobile-nav-trends');
+            const mobBtnSchedule = document.getElementById('mobile-nav-schedule');
+            const mobBtnProfile = document.getElementById('mobile-nav-profile');
+
+                        [navBtnDash, navBtnMeal, navBtnTrends, navBtnSchedule, navBtnProfile].forEach(btn => {
+
+                if (btn) {
+                    btn.className = "w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01] active:scale-100";
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    if (icon) icon.classList.remove('icon-fill-1');
+                }
+            });
+
+                        [mobBtnDash, mobBtnMeal, mobBtnTrends, mobBtnSchedule, mobBtnProfile].forEach(btn => {
+
+                if (btn) {
+                    btn.className = "flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition";
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    if (icon) icon.classList.remove('icon-fill-1');
+                }
+            });
+
+            tabDashboard.classList.add('hidden');
+            tabMeal.classList.add('hidden');
+            tabTrends.classList.add('hidden');
+            tabSchedule.classList.add('hidden');
+            if (tabProfile) tabProfile.classList.add('hidden');
+
+            if (tab === 'dashboard') {
+                tabDashboard.classList.remove('hidden');
+                if (navBtnDash) {
+                    navBtnDash.className = "w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all shadow-sm";
+                    navBtnDash.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+                if (mobBtnDash) {
+                    mobBtnDash.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition";
+                    mobBtnDash.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+            } else if (tab === 'meal') {
+                tabMeal.classList.remove('hidden');
+                if (navBtnMeal) {
+                    navBtnMeal.className = "w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all shadow-sm";
+                    navBtnMeal.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+                if (mobBtnMeal) {
+                    mobBtnMeal.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition";
+                    mobBtnMeal.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+            } else if (tab === 'trends') {
+                tabTrends.classList.remove('hidden');
+                if (navBtnTrends) {
+                    navBtnTrends.className = "w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all shadow-sm";
+                    navBtnTrends.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+                if (mobBtnTrends) {
+                    mobBtnTrends.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition";
+                    mobBtnTrends.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+            } else if (tab === 'schedule') {
+                tabSchedule.classList.remove('hidden');
+                if (navBtnSchedule) {
+                    navBtnSchedule.className = "w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all shadow-sm";
+                    navBtnSchedule.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+                if (mobBtnSchedule) {
+                    mobBtnSchedule.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition";
+                    mobBtnSchedule.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+            } else if (tab === 'profile') {
+                if (tabProfile) tabProfile.classList.remove('hidden');
+                if (navBtnProfile) {
+                    navBtnProfile.className = "w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all shadow-sm";
+                    navBtnProfile.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+                if (mobBtnProfile) {
+                    mobBtnProfile.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition";
+                    mobBtnProfile.querySelector('.material-symbols-outlined')?.classList.add('icon-fill-1');
+                }
+                loadProfileData();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Water Tracker Interactive with MongoDB
+        function updateWaterUI() {
+            const countElem = document.getElementById('water-glasses-count');
+            const mlElem = document.getElementById('water-ml-count');
+            if (countElem) countElem.textContent = waterGlasses;
+            if (mlElem) mlElem.textContent = (waterGlasses * 250).toLocaleString();
+
+            const container = document.getElementById('water-bar-container');
+            if (container) {
+                const bars = container.querySelectorAll('div');
+                bars.forEach((b, i) => {
+                    if (i < waterGlasses) {
+                        b.className = "w-5 h-14 bg-tertiary-container rounded-full shadow-sm transition-all";
+                    } else {
+                        b.className = "w-5 h-14 bg-surface-container rounded-full shadow-inner transition-all";
+                    }
+                });
+            }
+        }
+
+        async function addWaterGlass() {
+            if (waterGlasses < 8) {
+                waterGlasses++;
+                updateWaterUI();
+                try {
+                    await fetch(`${API_BASE}/api/water`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_email: currentUser.email,
+                            glasses: waterGlasses
+                        })
+                    });
+                } catch (e) {}
+            } else {
+                alert("🎉 Awesome! You've achieved your full 8 glasses (2,000ml) daily hydration target!");
+            }
+        }
+
+        async function resetWater() {
+            waterGlasses = 0;
+            updateWaterUI();
+            try {
+                await fetch(`${API_BASE}/api/water`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_email: currentUser.email,
+                        glasses: 0
+                    })
+                });
+            } catch (e) {}
+        }
+
+        // Meal Category Switcher
+        let selectedCategory = 'Lunch';
+        function selectMealCategory(cat) {
+            selectedCategory = cat;
+            document.getElementById('btn-add-meal-text').textContent = 'Add to ' + cat;
+
+            const buttons = document.querySelectorAll('.meal-cat-btn');
+            buttons.forEach(btn => {
+                const title = btn.querySelector('span').textContent;
+                if (title === cat) {
+                    btn.className = "meal-cat-btn bg-white border-2 border-emerald-600 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 shadow-sm transition group active-cat";
+                    const iconBox = btn.querySelector('div');
+                    iconBox.className = "w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center transition";
+                } else {
+                    btn.className = "meal-cat-btn bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2 hover:border-emerald-600 hover:shadow transition group";
+                    const iconBox = btn.querySelector('div');
+                    iconBox.className = "w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 transition";
+                }
+            });
+        }
+
+        // Rich Student Food Database Presets
+        let foodPresets = [
+            { name: "Grilled Chicken Salad", desc: "1 bowl (350g) • Campus Cafeteria Healthy Menu", kcal: 320, p: 42, c: 12, f: 14, b1: "High Protein", b2: "Low Carb" },
+            { name: "Oatmeal with Honey & Banana", desc: "1 warm bowl (250g) • Quick Hostel Breakfast", kcal: 280, p: 10, c: 54, f: 5, b1: "Fiber Rich", b2: "Energy Boost" },
+            { name: "Hostel Dal Rice & Veggies", desc: "1 mess platter (400g) • Balanced Mess Meal", kcal: 460, p: 20, c: 78, f: 8, b1: "Vegetarian", b2: "Wholesome" },
+            { name: "Paneer & Veggie Wrap", desc: "1 whole wheat wrap • Cafeteria Grab & Go", kcal: 390, p: 24, c: 42, f: 15, b1: "High Protein", b2: "Calcium Rich" },
+            { name: "Boiled Eggs with Whole Toast", desc: "2 eggs + 2 slices toast with butter", kcal: 340, p: 18, c: 28, f: 16, b1: "High Protein", b2: "Quick Prep" },
+            { name: "Greek Yogurt & Fresh Berries", desc: "200g bowl with blueberries & chia seeds", kcal: 190, p: 20, c: 16, f: 4, b1: "Probiotic", b2: "Low Calorie" },
+            { name: "Peanut Butter Banana Smoothie", desc: "1 glass (300ml) with milk & whey protein", kcal: 360, p: 28, c: 38, f: 12, b1: "Muscle Recovery", b2: "Smoothie" },
+            { name: "Sprout Salad & Lemon Dressing", desc: "1 bowl (200g) • Hostel Snack", kcal: 160, p: 12, c: 24, f: 2, b1: "Low Calorie", b2: "Vegan" },
+            { name: "Quinoa & Roasted Veggie Bowl", desc: "1 bowl (300g) • Vegan Power Meal", kcal: 310, p: 12, c: 45, f: 10, b1: "Vegan", b2: "High Fiber" },
+            { name: "Baked Salmon with Sweet Potato", desc: "1 plate (350g) • Heart Healthy Dinner", kcal: 450, p: 35, c: 30, f: 22, b1: "Omega-3", b2: "High Protein" },
+            { name: "Avocado & Chickpea Salad", desc: "1 bowl (250g) • Quick Fresh Lunch", kcal: 340, p: 11, c: 35, f: 18, b1: "Healthy Fats", b2: "Plant Protein" },
+            { name: "Tofu & Broccoli Stir-fry", desc: "1 plate (350g) • Asian Style Dinner", kcal: 290, p: 22, c: 18, f: 14, b1: "Low Carb", b2: "Vegan" },
+            { name: "Lentil Soup (Dal) with Rice", desc: "1 hearty bowl • Budget Friendly", kcal: 350, p: 18, c: 65, f: 4, b1: "Budget", b2: "High Fiber" },
+            { name: "Peanut Butter & Banana Sandwich", desc: "2 slices whole wheat bread • Budget Friendly", kcal: 380, p: 14, c: 48, f: 16, b1: "Budget", b2: "Energy Boost" },
+            { name: "Scrambled Eggs & Spinach on Toast", desc: "2 eggs & 1 slice toast • Budget Friendly", kcal: 290, p: 16, c: 15, f: 18, b1: "Budget", b2: "High Protein" },
+            { name: "Chickpea (Chole) Curry & Roti", desc: "1 bowl curry & 2 rotis • Budget Friendly", kcal: 420, p: 15, c: 60, f: 12, b1: "Budget", b2: "Vegetarian" },
+            { name: "Overnight Oats with Apple", desc: "1 jar (250g) • Budget Friendly Breakfast", kcal: 260, p: 8, c: 50, f: 4, b1: "Budget", b2: "Quick Prep" },
+            { name: "Black Bean & Corn Bowl", desc: "1 bowl (300g) • Budget Friendly Lunch", kcal: 330, p: 14, c: 55, f: 6, b1: "Budget", b2: "Vegan" },
+            { name: "Turkey & Spinach Wrap", desc: "1 wrap (250g) • High Protein Lunch", kcal: 310, p: 28, c: 22, f: 10, b1: "High Protein", b2: "Low Carb" },
+            { name: "Tuna Salad with Mixed Greens", desc: "1 bowl (300g) • Light & Fresh", kcal: 280, p: 32, c: 8, f: 12, b1: "High Protein", b2: "Low Carb" },
+            { name: "Chicken Fajita Bowl (No Rice)", desc: "1 bowl (350g) • Keto Friendly", kcal: 350, p: 40, c: 15, f: 14, b1: "High Protein", b2: "Keto" },
+            { name: "Egg White & Turkey Bacon Scramble", desc: "1 plate (200g) • Lean Breakfast", kcal: 220, p: 30, c: 5, f: 8, b1: "High Protein", b2: "Low Calorie" }
+        ];
+
+        function selectPresetByName(foodName) {
+            const match = foodPresets.find(f => f.name.toLowerCase() === foodName.toLowerCase());
+            if (match) applyFoodPreview(match);
+        }
+
+        async function loadFoodCatalog() {
+            try {
+                const res = await fetch(`${API_BASE}/api/foods?limit=200`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const catalogFoods = (data.data || []).map(food => ({
+                    id: food._id,
+                    name: food.name,
+                    desc: `${food.servingSize} • ${food.category}`,
+                    kcal: food.calories,
+                    p: food.protein,
+                    c: food.carbohydrates,
+                    f: food.fat,
+                    b1: food.protein >= 15 ? 'High Protein' : (food.isVegetarian ? 'Vegetarian' : 'Protein Source'),
+                    b2: food.isVegetarian ? 'Vegetarian' : 'Meat & Seafood'
+                }));
+                const catalogNames = new Set(catalogFoods.map(food => food.name.toLowerCase()));
+                foodPresets = [
+                    ...catalogFoods,
+                    ...foodPresets.filter(food => !catalogNames.has(food.name.toLowerCase()))
+                ];
+                filterFoodItems();
+            } catch (error) {
+                console.warn('Food catalog could not be loaded:', error.message);
+            }
+        }
+
+        function selectFoodResult(index) {
+            const selectedFood = foodPresets[index];
+            if (!selectedFood) return;
+            applyFoodPreview(selectedFood);
+            document.getElementById('food-search-input').value = selectedFood.name;
+            document.getElementById('food-search-results').classList.add('hidden');
+        }
+
+        function renderFoodSearchResults(matches) {
+            const results = document.getElementById('food-search-results');
+            if (!results) return;
+            results.replaceChildren();
+
+            const visibleMatches = matches.slice(0, 12);
+            visibleMatches.forEach(food => {
+                const index = foodPresets.indexOf(food);
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.setAttribute('role', 'option');
+                option.className = 'w-full px-4 py-3 text-left hover:bg-emerald-50 focus:bg-emerald-50 focus:outline-none border-b border-slate-100 last:border-b-0';
+
+                const title = document.createElement('span');
+                title.className = 'block text-sm font-semibold text-slate-800';
+                title.textContent = food.name;
+                const details = document.createElement('span');
+                details.className = 'mt-1 flex flex-wrap gap-x-3 text-xs text-slate-500';
+                details.textContent = `${food.desc} · ${food.kcal} kcal · ${food.p}g protein`;
+                option.append(title, details);
+                option.addEventListener('click', () => selectFoodResult(index));
+                results.appendChild(option);
+            });
+
+            if (visibleMatches.length === 0) {
+                const emptyState = document.createElement('p');
+                emptyState.className = 'px-4 py-3 text-sm text-slate-500';
+                emptyState.textContent = 'No matching foods found.';
+                results.appendChild(emptyState);
+            } else if (matches.length > visibleMatches.length) {
+                const moreResults = document.createElement('p');
+                moreResults.className = 'px-4 py-2 text-xs text-slate-500';
+                moreResults.textContent = `Showing ${visibleMatches.length} of ${matches.length} matches. Refine your search to narrow the list.`;
+                results.appendChild(moreResults);
+            }
+
+            results.classList.remove('hidden');
+        }
+
+        function applyFoodPreview(item) {
+            selectedFoodId = item.id || null;
+            document.getElementById('preview-food-name').textContent = item.name;
+            document.getElementById('preview-food-desc').textContent = item.desc;
+            document.getElementById('preview-kcal').textContent = item.kcal;
+            document.getElementById('preview-protein').textContent = item.p + 'g';
+            document.getElementById('preview-carbs').textContent = item.c + 'g';
+            document.getElementById('preview-fat').textContent = item.f + 'g';
+            document.getElementById('preview-badge-1').textContent = item.b1 || 'Nutrient Rich';
+            document.getElementById('preview-badge-2').textContent = item.b2 || 'Balanced';
+        }
+
+        function filterFoodItems() {
+            const query = document.getElementById('food-search-input').value.toLowerCase().trim();
+            const matches = foodPresets.filter(food =>
+                food.name.toLowerCase().includes(query) || food.desc.toLowerCase().includes(query)
+            );
+            renderFoodSearchResults(matches);
+        }
+
+        function resetMealForm() {
+            document.getElementById('food-search-input').value = '';
+            applyFoodPreview(foodPresets[0]);
+        }
+
+        function simulateBarcodeScan() {
+            const randomFood = foodPresets[Math.floor(Math.random() * foodPresets.length)];
+            applyFoodPreview(randomFood);
+            alert(`📸 Barcode Scanned Successfully!
+Detected: "${randomFood.name}" (${randomFood.kcal} kcal)`);
+        }
+
+        // Log Meal & Save to MongoDB
+        async function logCurrentMeal() {
+            const foodName = document.getElementById('preview-food-name').textContent;
+            const kcal = parseInt(document.getElementById('preview-kcal').textContent) || 320;
+            const prot = parseInt(document.getElementById('preview-protein').textContent) || 20;
+            const carbs = parseInt(document.getElementById('preview-carbs').textContent) || 30;
+            const fat = parseInt(document.getElementById('preview-fat').textContent) || 10;
+
+            if (!authToken) {
+                alert('Please sign in before logging a meal so it can be saved to your account.');
+                navigateTo('register', 'login');
+                return;
+            }
+
+            const mealData = {
+                date: new Date().toISOString().split('T')[0],
+                mealType: selectedCategory,
+                quantity: 1
+            };
+            if (selectedFoodId) {
+                mealData.foodId = selectedFoodId;
+            } else {
+                mealData.customFood = {
+                    name: foodName,
+                    calories: kcal,
+                    protein: prot,
+                    carbohydrates: carbs,
+                    fat,
+                    servingSize: '1 serving',
+                    isVegetarian: true
+                };
+            }
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/nutrition`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(mealData)
+                });
+
+                const result = await res.json();
+                if (!res.ok || !result.success) {
+                    alert(`Failed to save meal: ${result.message || 'Please try again.'}`);
+                    return;
+                }
+
+                const savedMeal = result.data;
+                currentUser.consumedCalories += savedMeal.calories;
+                currentUser.consumedProtein += savedMeal.protein;
+                currentUser.consumedCarbs += savedMeal.carbohydrates;
+                currentUser.consumedFat += savedMeal.fat;
+                updateDashboardDisplay();
+                alert(`✅ Successfully saved "${foodName}" (${savedMeal.calories} kcal)!`);
+                switchAppTab('dashboard');
+            } catch (err) {
+                alert(`Could not save meal to MongoDB: ${err.message}`);
+            }
+        }
+
+        // Trends Dynamic Filter with MongoDB API
+        async function setTimeframeFilter(timeframe, btn) {
+            document.querySelectorAll('.trend-timeframe-btn').forEach(b => {
+                b.className = "trend-timeframe-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant hover:bg-surface-container transition";
+            });
+            if (btn) btn.className = "trend-timeframe-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-primary shadow-sm border border-outline-variant/50";
+
+            const subLabel = document.getElementById('trend-timeframe-sub');
+            const barsContainer = document.getElementById('trend-chart-bars');
+
+            if (timeframe === 'weekly') {
+                if (subLabel) subLabel.textContent = "Weekly Overview (kcal / day)";
+                if (barsContainer) {
+                    barsContainer.innerHTML = `
+                        <div class="absolute w-full h-[1px] border-b border-dashed border-orange-400 top-16 z-0 flex items-center">
+                            <span class="text-[10px] font-bold text-orange-600 absolute right-2 -top-4 bg-white px-1.5 rounded">Daily Goal: ${currentUser.calorieGoal.toLocaleString()} kcal</span>
+                        </div>
+                        ${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d, i) => `
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-36 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 rounded-t-lg" style="height: ${[75, 90, 85, 100, 95, 80, 70][i]}%"></div>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500">${d}</span>
+                            </div>
+                        `).join('')}
+                    `;
+                }
+            } else if (timeframe === 'monthly') {
+                if (subLabel) subLabel.textContent = "Monthly Overview (kcal / week)";
+                if (barsContainer) {
+                    barsContainer.innerHTML = `
+                        <div class="absolute w-full h-[1px] border-b border-dashed border-orange-400 top-16 z-0 flex items-center">
+                            <span class="text-[10px] font-bold text-orange-600 absolute right-2 -top-4 bg-white px-1.5 rounded">Daily Goal: ${currentUser.calorieGoal.toLocaleString()} kcal</span>
+                        </div>
+                        ${['Week 1','Week 2','Week 3','Week 4'].map((w, i) => `
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-44 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 rounded-t-lg" style="height: ${[80, 100, 90, 85][i]}%"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">${w}</span>
+                            </div>
+                        `).join('')}
+                    `;
+                }
+            } else if (timeframe === 'yearly') {
+                if (subLabel) subLabel.textContent = "Yearly Academic Overview (kcal / quarter)";
+                if (barsContainer) {
+                    barsContainer.innerHTML = `
+                        <div class="absolute w-full h-[1px] border-b border-dashed border-orange-400 top-16 z-0 flex items-center">
+                            <span class="text-[10px] font-bold text-orange-600 absolute right-2 -top-4 bg-white px-1.5 rounded">Daily Goal: ${currentUser.calorieGoal.toLocaleString()} kcal</span>
+                        </div>
+                        ${['Fall Sem','Winter Break','Spring Sem','Summer Term'].map((q, i) => `
+                            <div class="w-full flex flex-col items-center gap-2 z-10 group">
+                                <div class="w-full bg-slate-100 rounded-t-lg h-40 chart-bar group-hover:bg-emerald-100 transition relative overflow-hidden">
+                                    <div class="absolute bottom-0 w-full bg-emerald-600 rounded-t-lg" style="height: ${[92, 85, 96, 88][i]}%"></div>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500 text-center leading-tight">${q}</span>
+                            </div>
+                        `).join('')}
+                    `;
+                }
+            }
+        }
+
+        // ================= SPA DYNAMIC SCHEDULE & 7-DAY LOCK LOGIC =================
+        const spaDefaultSchedules = {
+            college: [
+                { id: 1, time: "07:30 AM - 08:30 AM", title: "Wake Up & Breakfast", category: "meal", icon: "restaurant", note: "Drink 400ml water and eat high-protein breakfast (eggs / oats)." },
+                { id: 2, time: "09:00 AM - 10:45 AM", title: "CS Lecture (Algorithms)", category: "lecture", icon: "school", note: "Keep water bottle filled at desk for focus." },
+                { id: 3, time: "10:45 AM - 11:00 AM", title: "Energy Snack Break", category: "snack", icon: "energy_savings_leaf", note: "Grab almonds & banana before 2-hour practical lab." },
+                { id: 4, time: "11:00 AM - 01:00 PM", title: "Physics Practical Lab", category: "lab", icon: "science", note: "Active lab session. Stay hydrated." },
+                { id: 5, time: "01:15 PM - 02:15 PM", title: "Campus Cafeteria Lunch", category: "meal", icon: "lunch_dining", note: "Balanced meal: Brown rice/roti, grilled chicken/paneer & salad." },
+                { id: 6, time: "02:30 PM - 04:30 PM", title: "Data Structures & Lab", category: "lecture", icon: "menu_book", note: "Afternoon lecture block." },
+                { id: 7, time: "05:00 PM - 06:15 PM", title: "Campus Gym / Sports", category: "gym", icon: "fitness_center", note: "Cardio & strength. Electrolytes/water." },
+                { id: 8, time: "07:30 PM - 08:30 PM", title: "Nutritious Dinner", category: "meal", icon: "dinner_dining", note: "Light, fiber-rich dinner for restful sleep." },
+                { id: 9, time: "11:00 PM", title: "Sleep & Wind Down", category: "rest", icon: "bedtime", note: "Put phone away 30 mins before sleep to optimize recovery." }
+            ],
+            exam: [
+                { id: 1, time: "07:00 AM - 08:00 AM", title: "Morning Energy Fuel", category: "meal", icon: "restaurant", note: "Complex carbs & green tea for sustained memory focus." },
+                { id: 2, time: "08:30 AM - 12:30 PM", title: "Deep Study Block 1", category: "study", icon: "menu_book", note: "50/10 Pomodoro study session. Water every hour." },
+                { id: 3, time: "12:30 PM - 01:30 PM", title: "Healthy Lunch", category: "meal", icon: "lunch_dining", note: "Lean protein & vegetables." },
+                { id: 4, time: "02:00 PM - 05:00 PM", title: "Revision & Mock Tests", category: "study", icon: "school", note: "Exam problem solving." },
+                { id: 5, time: "05:30 PM - 06:15 PM", title: "Evening Walk & Refresh", category: "gym", icon: "directions_walk", note: "Clear mind with light cardio." },
+                { id: 6, time: "07:30 PM - 08:30 PM", title: "Dinner & Sleep", category: "rest", icon: "bedtime", note: "Get at least 7.5 hours of sleep before exam." }
+            ],
+            fitness: [
+                { id: 1, time: "06:30 AM - 07:45 AM", title: "Morning Gym Workout", category: "gym", icon: "fitness_center", note: "Warm-up + Strength Training + Whey protein." },
+                { id: 2, time: "08:15 AM - 09:00 AM", title: "Post-Workout Breakfast", category: "meal", icon: "restaurant", note: "Oatmeal with peanut butter & 3 boiled eggs." },
+                { id: 3, time: "09:30 AM - 01:00 PM", title: "Classes & Labs", category: "lecture", icon: "school", note: "Drink 1L water across morning hours." },
+                { id: 4, time: "01:15 PM - 02:15 PM", title: "High-Protein Lunch", category: "meal", icon: "lunch_dining", note: "35g protein target with complex carbs." },
+                { id: 5, time: "05:00 PM - 06:00 PM", title: "Evening Stretch & Study", category: "study", icon: "self_improvement", note: "Mobility routine and coursework." },
+                { id: 6, time: "07:30 PM - 08:30 PM", title: "Dinner & Hydration", category: "meal", icon: "dinner_dining", note: "Hydrate and rest." }
+            ]
+        };
+
+        let currentSpaSchedule = JSON.parse(localStorage.getItem('student_schedule_data')) || spaDefaultSchedules.college;
+
+        function getSpaScheduleLock() {
+            let lockData = JSON.parse(localStorage.getItem('student_schedule_lock_meta'));
+            if (!lockData) {
+                const now = Date.now();
+                lockData = {
+                    lockedAt: now,
+                    unlockAt: now + (7 * 24 * 60 * 60 * 1000),
+                    isLocked: true,
+                    overrideDate: null,
+                    overrideReason: null
+                };
+                localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lockData));
+            }
+            return lockData;
+        }
+
+        function isSpaScheduleCurrentlyLocked() {
+            const lock = getSpaScheduleLock();
+            if (lock.overrideDate) return false;
+            const now = Date.now();
+            return lock.isLocked && now < lock.unlockAt;
+        }
+
+        function renderSpaScheduleLockBanner() {
+            const banner = document.getElementById('spa-lock-status-banner');
+            const cycleBadge = document.getElementById('spa-schedule-cycle-badge');
+            const saveBtnText = document.getElementById('btn-save-schedule-spa-text');
+            if (!banner) return;
+
+            const lock = getSpaScheduleLock();
+            const now = Date.now();
+
+            if (lock.overrideDate) {
+                if (cycleBadge) cycleBadge.textContent = `🔓 Override Active for ${lock.overrideDate}`;
+                if (saveBtnText) saveBtnText.textContent = `Save & Re-Lock Schedule`;
+                banner.innerHTML = `
+                    <div class="bg-gradient-to-r from-amber-500/10 via-amber-100/50 to-amber-50 border-2 border-amber-400 rounded-3xl p-5 md:p-6 shadow-sm">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-md">
+                                    <span class="material-symbols-outlined text-[24px]">lock_open</span>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-amber-200 text-amber-900 border border-amber-300">Specific Date Override Active</span>
+                                        <span class="text-xs font-bold text-slate-700">Target Date: <strong>${escapeHtml(lock.overrideDate)}</strong></span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 leading-tight">Confirmed Reason: ${escapeHtml(lock.overrideReason || 'Academic Modification')}</h3>
+                                    <p class="text-xs text-slate-600 mt-1">All timetable inputs below are unlocked for this confirmed date. Once you finish modifying, save your schedule to re-lock.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                                <button type="button" onclick="reLockSpaSchedule()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px] text-emerald-400">lock</span>
+                                    <span>Finish &amp; Re-Lock</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (now < lock.unlockAt && lock.isLocked) {
+                const diffMs = lock.unlockAt - now;
+                const daysRemaining = Math.floor(diffMs / (24 * 60 * 60 * 1000));
+                const hoursRemaining = Math.floor((diffMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+                const unlockDateStr = new Date(lock.unlockAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+                if (cycleBadge) cycleBadge.textContent = `🔒 7-Day Lock: ${daysRemaining}d ${hoursRemaining}h Left`;
+                if (saveBtnText) saveBtnText.textContent = `Schedule Locked (7-Day Cycle)`;
+                banner.innerHTML = `
+                    <div class="bg-gradient-to-r from-emerald-500/10 via-emerald-100/40 to-teal-50 border-2 border-emerald-500/80 rounded-3xl p-5 md:p-6 shadow-sm">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-md">
+                                    <span class="material-symbols-outlined text-[24px]">lock</span>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-200 text-emerald-900 border border-emerald-300">🔒 7-Day Routine Consistency Lock</span>
+                                        <span class="text-xs font-bold text-emerald-800">${daysRemaining} Days, ${hoursRemaining} Hours Remaining (Locked till ${unlockDateStr})</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 leading-tight">Student Routine &amp; Nutrition Synchronization Active</h3>
+                                    <p class="text-xs text-slate-600 mt-1 max-w-2xl">To form stable study habits and metabolic balance, daily schedules are locked for 1 week. After 1 week, you will complete a mandatory weekly rescheduling. If you need to modify a specific date early, confirmation is required.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 w-full lg:w-auto shrink-0">
+                                <button type="button" onclick="openSpecificDateModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+                                    <span>Change for Specific Date</span>
+                                </button>
+                                <button type="button" onclick="simulateOneWeekExpired()" title="Fast-forward time by 7 days to test the mandatory weekly review process" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1 active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px] text-amber-600">fast_forward</span>
+                                    <span>Test 1-Week Expired</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (cycleBadge) cycleBadge.textContent = `⚠️ Mandatory Reschedule Required`;
+                if (saveBtnText) saveBtnText.textContent = `Confirm & Lock New 7-Day Routine`;
+                banner.innerHTML = `
+                    <div class="bg-gradient-to-r from-purple-500/15 via-rose-500/10 to-amber-50 border-2 border-purple-500 rounded-3xl p-5 md:p-6 shadow-md animate-pulse">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-lg">
+                                    <span class="material-symbols-outlined text-[24px]">published_with_changes</span>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-purple-200 text-purple-900 border border-purple-300">Mandatory Weekly Process</span>
+                                        <span class="text-xs font-bold text-rose-700">1-Week Cycle Completed • Routine Reschedule Required</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 leading-tight">Review &amp; Re-confirm Your Daily Timetable for the New Week</h3>
+                                    <p class="text-xs text-slate-600 mt-1 max-w-2xl">Your 7-day schedule period has ended! All students are required to update/verify lectures, labs, and nutrition windows for the upcoming academic week.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 w-full lg:w-auto shrink-0">
+                                <button type="button" onclick="confirmWeeklyReschedule()" class="bg-purple-700 hover:bg-purple-800 text-white px-5 py-3 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md active:scale-95">
+                                    <span class="material-symbols-outlined text-[18px]">verified</span>
+                                    <span>Confirm &amp; Lock New 7-Day Routine</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function openSpecificDateModal() {
+            const modal = document.getElementById('schedule-confirmation-modal');
+            const dateInput = document.getElementById('modal-override-date');
+            const agreeCheckbox = document.getElementById('modal-override-agree');
+            if (dateInput) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+            }
+            if (agreeCheckbox) agreeCheckbox.checked = false;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeSpecificDateModal() {
+            const modal = document.getElementById('schedule-confirmation-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmSpecificDateOverride(e) {
+            e.preventDefault();
+            const dateVal = document.getElementById('modal-override-date').value;
+            const reasonVal = document.getElementById('modal-override-reason').value;
+
+            if (!dateVal) {
+                alert('⚠️ Please select a specific date.');
+                return;
+            }
+
+            const lock = getSpaScheduleLock();
+            lock.overrideDate = dateVal;
+            lock.overrideReason = reasonVal;
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+
+            closeSpecificDateModal();
+            renderSpaScheduleLockBanner();
+            renderSpaScheduleCards();
+            alert(`🔓 Schedule Unlocked for ${dateVal}!
+
+Reason: "${reasonVal}". You can now edit your timetable slots for this confirmed date.`);
+        }
+
+        function reLockSpaSchedule() {
+            const lock = getSpaScheduleLock();
+            lock.overrideDate = null;
+            lock.overrideReason = null;
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            renderSpaScheduleLockBanner();
+            renderSpaScheduleCards();
+            alert('🔒 Schedule re-locked for your regular 7-day academic cycle.');
+        }
+
+        function simulateOneWeekExpired() {
+            const lock = getSpaScheduleLock();
+            lock.unlockAt = Date.now() - 1000;
+            lock.overrideDate = null;
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            renderSpaScheduleLockBanner();
+            renderSpaScheduleCards();
+            alert(`⚡ 1-Week Cycle Expired!
+
+Mandatory weekly routine rescheduling is now activated. All timetable slots are editable for your new week.`);
+        }
+
+        function confirmWeeklyReschedule() {
+            const now = Date.now();
+            const lock = {
+                lockedAt: now,
+                unlockAt: now + (7 * 24 * 60 * 60 * 1000),
+                isLocked: true,
+                overrideDate: null,
+                overrideReason: null
+            };
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSpaSchedule));
+            renderSpaScheduleLockBanner();
+            renderSpaScheduleCards();
+            alert(`🎉 New 7-Day Academic Timetable Locked!
+
+Your weekly routine and meal timings are now synchronized for the next 7 days.`);
+        }
+
+        function handleSpaAddSlotClick() {
+            if (isSpaScheduleCurrentlyLocked()) {
+                const lock = getSpaScheduleLock();
+                const diffMs = lock.unlockAt - Date.now();
+                const daysRemaining = Math.max(0, Math.floor(diffMs / (24 * 60 * 60 * 1000)));
+                const confirmChange = confirm(`🔒 Schedule Locked for 7-Day Cycle (${daysRemaining} days remaining).
+
+To add/modify slots before the 1-week mandatory review, you must confirm modification for a specific date.
+
+Would you like to request an edit for a specific date now?`);
+                if (confirmChange) openSpecificDateModal();
+                return;
+            }
+            addNewSpaScheduleSlot();
+        }
+
+        function renderSpaScheduleCards() {
+            renderSpaScheduleLockBanner();
+            const container = document.getElementById('spa-schedule-container');
+            if (!container) return;
+
+            const isLocked = isSpaScheduleCurrentlyLocked();
+
+            if (currentSpaSchedule.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center">
+                        <p class="text-slate-500 font-semibold mb-3">No activity slots in your schedule.</p>
+                        <button onclick="loadSpaPresetSchedule('college')" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">Load Default Timetable</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentSpaSchedule.map((slot, index) => {
+                let icon = slot.icon || "event";
+                if (slot.category === 'lecture') icon = "school";
+                else if (slot.category === 'lab') icon = "science";
+                else if (slot.category === 'snack') icon = "energy_savings_leaf";
+                else if (slot.category === 'gym') icon = "fitness_center";
+                else if (slot.category === 'study') icon = "menu_book";
+                else if (slot.category === 'rest') icon = "bedtime";
+                else if (slot.category === 'meal') icon = "restaurant";
+
+                const disabledAttr = isLocked ? 'disabled' : '';
+                const inputBgClass = isLocked ? 'bg-slate-100/70 border-slate-200 text-slate-700 cursor-not-allowed' : 'bg-slate-50 border-slate-200 text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500';
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm transition hover:shadow-md flex flex-col md:flex-row items-start md:items-center gap-4 group ${isLocked ? 'opacity-95' : ''}">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-lg shrink-0 border border-slate-200">
+                            <span class="material-symbols-outlined text-[24px] text-emerald-600">${icon}</span>
+                        </div>
+
+                        <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                            <div class="md:col-span-3">
+                                <div class="flex items-center justify-between mb-0.5">
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase">Time Range</label>
+                                    ${isLocked ? '<span class="text-[9px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">🔒 Locked</span>' : ''}
+                                </div>
+                                <input type="text" ${disabledAttr} value="${escapeHtml(slot.time)}" onchange="updateSpaSlotField(${index}, 'time', this.value)" class="w-full ${inputBgClass} rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none transition" placeholder="e.g. 09:00 AM - 10:30 AM"/>
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Activity / Lecture</label>
+                                <input type="text" ${disabledAttr} value="${escapeHtml(slot.title)}" onchange="updateSpaSlotField(${index}, 'title', this.value)" class="w-full ${inputBgClass} rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none transition" placeholder="e.g. CS Lecture"/>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Category</label>
+                                <select ${disabledAttr} onchange="updateSpaSlotField(${index}, 'category', this.value)" class="w-full ${inputBgClass} rounded-lg px-2 py-1.5 text-xs font-semibold outline-none transition ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer'}">
+                                    <option value="meal" ${slot.category === 'meal' ? 'selected' : ''}>🍽️ Meal</option>
+                                    <option value="snack" ${slot.category === 'snack' ? 'selected' : ''}>⚡ Snack</option>
+                                    <option value="lecture" ${slot.category === 'lecture' ? 'selected' : ''}>📚 Lecture</option>
+                                    <option value="lab" ${slot.category === 'lab' ? 'selected' : ''}>🧪 Lab</option>
+                                    <option value="study" ${slot.category === 'study' ? 'selected' : ''}>📖 Study</option>
+                                    <option value="gym" ${slot.category === 'gym' ? 'selected' : ''}>💪 Gym</option>
+                                    <option value="rest" ${slot.category === 'rest' ? 'selected' : ''}>😴 Sleep</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-3">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Nutrition / Reminder</label>
+                                <input type="text" ${disabledAttr} value="${escapeHtml(slot.note || '')}" onchange="updateSpaSlotField(${index}, 'note', this.value)" class="w-full ${inputBgClass} rounded-lg px-2.5 py-1.5 text-xs outline-none transition" placeholder="e.g. Drink 300ml water"/>
+                            </div>
+                        </div>
+
+                        ${isLocked ? `
+                            <button type="button" onclick="handleSpaAddSlotClick()" class="text-slate-300 hover:text-amber-600 hover:bg-amber-50 p-2 rounded-lg transition active:scale-95 shrink-0 self-end md:self-center" title="Schedule is locked for 7-day cycle. Click to request specific date edit.">
+                                <span class="material-symbols-outlined text-[20px]">lock</span>
+                            </button>
+                        ` : `
+                            <button type="button" onclick="deleteSpaScheduleCard(${index})" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-lg transition active:scale-95 shrink-0 self-end md:self-center" title="Delete Slot">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function updateSpaSlotField(index, field, value) {
+            if (isSpaScheduleCurrentlyLocked()) {
+                alert('🔒 Schedule is locked for 7 days. Please use "Change for Specific Date" to make confirmed alterations.');
+                renderSpaScheduleCards();
+                return;
+            }
+            if (currentSpaSchedule[index]) {
+                currentSpaSchedule[index][field] = value;
+                localStorage.setItem('student_schedule_data', JSON.stringify(currentSpaSchedule));
+                if (field === 'category') renderSpaScheduleCards();
+            }
+        }
+
+        function addNewSpaScheduleSlot() {
+            currentSpaSchedule.push({
+                id: Date.now(),
+                time: "03:00 PM - 04:00 PM",
+                title: "New Activity / Study Slot",
+                category: "study",
+                icon: "event",
+                note: "Add your custom note or reminder here."
+            });
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSpaSchedule));
+            renderSpaScheduleCards();
+        }
+
+        function deleteSpaScheduleCard(index) {
+            if (isSpaScheduleCurrentlyLocked()) {
+                handleSpaAddSlotClick();
+                return;
+            }
+            currentSpaSchedule.splice(index, 1);
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSpaSchedule));
+            renderSpaScheduleCards();
+        }
+
+        function loadSpaPresetSchedule(preset) {
+            if (isSpaScheduleCurrentlyLocked()) {
+                const confirmChange = confirm(`🔒 Daily schedule is currently locked for a 7-day consistency cycle.
+
+Would you like to request an edit for a specific date to load a new template?`);
+                if (confirmChange) openSpecificDateModal();
+                return;
+            }
+            if (spaDefaultSchedules[preset]) {
+                currentSpaSchedule = JSON.parse(JSON.stringify(spaDefaultSchedules[preset]));
+                localStorage.setItem('student_schedule_data', JSON.stringify(currentSpaSchedule));
+                renderSpaScheduleCards();
+                alert(`Loaded ${preset.toUpperCase()} schedule preset! All slots are ready.`);
+            }
+        }
+
+        // Save Schedule to MongoDB
+        async function saveSpaSchedule() {
+            if (isSpaScheduleCurrentlyLocked()) {
+                const lock = getSpaScheduleLock();
+                const diffMs = lock.unlockAt - Date.now();
+                const daysRemaining = Math.max(0, Math.floor(diffMs / (24 * 60 * 60 * 1000)));
+                alert(`🔒 Schedule is currently locked for your 7-day cycle (${daysRemaining} days remaining).
+
+If your lecture or exam timings changed for a specific date, click "Change for Specific Date".`);
+                return;
+            }
+
+            const lock = getSpaScheduleLock();
+            if (lock.overrideDate) {
+                lock.overrideDate = null;
+                lock.overrideReason = null;
+            } else {
+                const now = Date.now();
+                lock.lockedAt = now;
+                lock.unlockAt = now + (7 * 24 * 60 * 60 * 1000);
+                lock.isLocked = true;
+            }
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSpaSchedule));
+
+            try {
+                await fetch(`${API_BASE}/api/schedule`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_email: currentUser.email,
+                        day: "Monday",
+                        slots: currentSpaSchedule
+                    })
+                });
+            } catch (err) {
+                console.log("Offline schedule save fallback:", err);
+            }
+
+            renderSpaScheduleLockBanner();
+            renderSpaScheduleCards();
+            updateDashboardDisplay();
+            alert(`🎉 Daily Student Schedule Confirmed & Saved to MongoDB for 7 Days!
+
+All onboarding steps complete. Now opening your Main Student Dashboard...`);
+            navigateTo('app', 'dashboard');
+        }
+
+        // Initialize on DOM Ready
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateBadge = document.getElementById('current-date-badge');
+            if (dateBadge) {
+                const options = { month: 'short', day: 'numeric', year: 'numeric' };
+                dateBadge.textContent = new Date().toLocaleDateString('en-US', options);
+            }
+
+            loadUserDataFromDB();
+            loadFoodCatalog();
+            renderSpaScheduleCards();
+
+            const params = new URLSearchParams(window.location.search);
+            const viewParam = params.get('view');
+            const hash = window.location.hash;
+
+            if (viewParam === 'dashboard' || hash === '#dashboard') {
+                navigateTo('app', 'dashboard');
+            } else if (viewParam === 'schedule' || hash === '#schedule') {
+                navigateTo('app', 'schedule');
+            }
+        });
+    </script>
+
+</body>
+</html>

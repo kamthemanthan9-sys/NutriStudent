@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>NutriStudent - Daily Student Schedule &amp; Timetable</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#006c49",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary-container": "#28c38a",
+                        "primary": "#006e2f",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "secondary-fixed": "#ffdbca",
+                        "on-primary-container": "#004b1e",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-tertiary-container": "#004a31",
+                        "outline": "#6d7b6c",
+                        "primary-fixed": "#6bff8f",
+                        "on-tertiary-fixed": "#002113",
+                        "on-primary-fixed": "#002109",
+                        "outline-variant": "#bccbb9",
+                        "on-secondary-fixed-variant": "#783200",
+                        "inverse-primary": "#4ae176",
+                        "surface-tint": "#006e2f",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "secondary": "#9d4300",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "primary-fixed-dim": "#4ae176",
+                        "secondary-fixed-dim": "#ffb690",
+                        "surface-variant": "#d3e4fe",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5c2400",
+                        "background": "#f8f9ff",
+                        "secondary-container": "#fd761a",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-secondary-fixed": "#341100",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "surface-dim": "#cbdbf5"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #E2E8F0;
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+
+    <!-- Mobile Top App Bar -->
+    <header class="md:hidden bg-surface-container-lowest text-primary flex justify-between items-center px-4 w-full h-16 sticky top-0 z-40 border-b border-outline-variant/30 shadow-sm">
+        <div class="flex items-center gap-2">
+            <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='index.html?view=dashboard'" class="p-1.5 rounded-lg text-primary hover:bg-surface-container transition active:scale-95 cursor-pointer" title="Go Back">
+                <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+            </button>
+            <a href="index.html" class="flex items-center gap-2 cursor-pointer" title="Go to NutriStudent Home">
+                <div class="w-8 h-8 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-lg flex items-center justify-center font-bold text-lg shadow-sm">N</div>
+                <span class="font-display-lg text-xl text-primary font-bold tracking-tight">NutriStudent</span>
+            </a>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="alert('Daily Schedule Reminders:\n• 1:15 PM: Lunch before 2:30 PM Algorithms class\n• 4:45 PM: Pre-workout energy snack (Banana & PB Toast)')" class="p-2 hover:bg-surface-container rounded-lg text-primary transition">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a href="register.html" class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">A</a>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Desktop Side Navigation Bar -->
+        <nav class="hidden md:flex flex-col h-screen w-64 bg-surface-container-low border-r border-outline-variant p-4 sticky top-0 z-40 shadow-sm shrink-0">
+            <!-- Brand Logo Header -->
+            <div class="flex items-center gap-3 py-2 px-1 mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md shrink-0">N</div>
+                <div>
+                    <h1 class="font-display-lg text-lg text-primary font-bold tracking-tight leading-tight">NutriStudent</h1>
+                    <span class="font-label-sm text-[10px] text-secondary uppercase tracking-widest block font-semibold">Healthy Habits</span>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="flex flex-col gap-1.5 flex-grow">
+                <!-- Dashboard -->
+                <a href="index.html?view=dashboard" class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01]">
+                    <span class="material-symbols-outlined text-[22px]">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <!-- Meal Logger -->
+                <a href="meal.html" class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01]">
+                    <span class="material-symbols-outlined text-[22px]">restaurant</span>
+                    <span>Meal Logger</span>
+                </a>
+                <!-- Trends -->
+                <a href="nutriTrend.html" class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-container rounded-xl px-4 py-3 font-semibold text-sm transition-all hover:scale-[1.01]">
+                    <span class="material-symbols-outlined text-[22px]">insights</span>
+                    <span>Trends</span>
+                </a>
+                <!-- Schedule (Active) -->
+                <a href="schedule.html" class="w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 font-semibold text-sm transition-all shadow-sm">
+                    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                    <span class="font-bold">Schedule</span>
+                </a>
+            </div>
+
+            <div class="mt-auto space-y-2 pt-4 border-t border-outline-variant/30">
+                <button onclick="window.location.href='meal.html'" class="w-full bg-primary hover:bg-tertiary text-on-primary font-semibold text-sm py-3 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 active:scale-95">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    <span>Log Meal</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-8 py-6 pb-24 md:pb-8 overflow-y-auto space-y-6">
+            <!-- Dynamic 7-Day Lock & Mandatory Weekly Reschedule Banner -->
+            <div id="standalone-lock-status-banner"></div>
+
+            <!-- Header & Controls -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-1.5">
+                        <span class="material-symbols-outlined text-[15px]">calendar_month</span>
+                        <span id="standalone-schedule-cycle-badge">7-Day Consistency Routine</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Daily Student Schedule</h2>
+                    <p class="text-sm text-on-surface-variant mt-0.5">Classes, energy snack windows, cafeteria lunch, and gym slots.</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                    <button type="button" id="btn-add-slot-standalone" onclick="handleStandaloneAddSlotClick()" class="bg-primary hover:bg-tertiary text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        <span>Add Activity Slot</span>
+                    </button>
+                    <button type="button" id="btn-save-schedule-standalone" onclick="saveStandaloneSchedule()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                        <span class="material-symbols-outlined text-[18px] text-emerald-400">lock</span>
+                        <span id="btn-save-schedule-standalone-text">Lock &amp; Save Schedule</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Presets & Actions Bar -->
+            <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Presets:</span>
+                    <button type="button" onclick="loadStandalonePreset('college')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition active:scale-95">
+                        🎓 College Timetable
+                    </button>
+                    <button type="button" onclick="loadStandalonePreset('exam')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition active:scale-95">
+                        📖 Exam Day
+                    </button>
+                    <button type="button" onclick="loadStandalonePreset('fitness')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition active:scale-95">
+                        💪 Gym Day
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-medium">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Auto-saved locally</span>
+                </div>
+            </div>
+
+            <!-- Editable Schedule Cards Container -->
+            <div id="standalone-schedule-list" class="space-y-4">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Specific Date Schedule Modification Confirmation Modal -->
+            <div id="standalone-confirmation-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+                <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+                    <div class="flex items-start gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">
+                            <span class="material-symbols-outlined text-2xl">warning</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 leading-tight">Confirm Mid-Week Schedule Modification</h3>
+                            <p class="text-xs text-slate-500 mt-1">Your timetable is locked for a 7-day consistency cycle. Modifying your daily schedule early requires user confirmation for a specific date.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="confirmStandaloneSpecificDateOverride(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Specific Date to Modify</label>
+                            <input type="date" id="standalone-modal-override-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800"/>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Reason for Academic / Timetable Change</label>
+                            <select id="standalone-modal-override-reason" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-semibold text-slate-800">
+                                <option value="University Exam / Test Schedule Shift">University Exam / Test Schedule Shift</option>
+                                <option value="Practical Lab or Class Rescheduled">Practical Lab or Class Rescheduled</option>
+                                <option value="Campus Sports / Cultural Event">Campus Sports / Cultural Event</option>
+                                <option value="Doctor / Health Appointment">Doctor / Health Appointment</option>
+                                <option value="Personal Study & Revision Leave">Personal Study &amp; Revision Leave</option>
+                                <option value="Other Academic Routine Change">Other Academic Routine Change</option>
+                            </select>
+                        </div>
+
+                        <div class="p-3.5 bg-amber-50 rounded-2xl border border-amber-200/80 flex items-start gap-3">
+                            <input type="checkbox" id="standalone-modal-override-agree" required class="mt-1 rounded text-emerald-600 focus:ring-emerald-500 h-4 w-4 border-slate-300"/>
+                            <label for="standalone-modal-override-agree" class="text-xs text-amber-900 leading-snug cursor-pointer select-none">
+                                <strong>I confirm this schedule adjustment</strong> for the specified date. I understand that this will adapt my nutrition and hydration reminders for that day.
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                            <button type="button" onclick="closeStandaloneSpecificDateModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">Cancel</button>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95">
+                                <span class="material-symbols-outlined text-[16px]">lock_open</span>
+                                <span>Confirm &amp; Unlock for Date</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Nav Bar -->
+    <nav class="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 shadow-lg">
+        <a href="index.html?view=dashboard" class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+            <span class="text-[10px] font-semibold mt-0.5">Home</span>
+        </a>
+        <a href="meal.html" class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition">
+            <span class="material-symbols-outlined text-[22px]">add_circle</span>
+            <span class="text-[10px] font-semibold mt-0.5">Log</span>
+        </a>
+        <a href="nutriTrend.html" class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-100 rounded-2xl px-3 py-1.5 active:scale-95 transition">
+            <span class="material-symbols-outlined text-[22px]">bar_chart</span>
+            <span class="text-[10px] font-semibold mt-0.5">Trends</span>
+        </a>
+        <a href="schedule.html" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-3 py-1.5 active:scale-95 transition">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+            <span class="text-[10px] font-bold mt-0.5">Schedule</span>
+        </a>
+    </nav>
+
+    <script>
+        const standaloneDefaultSchedules = {
+            college: [
+                { id: 1, time: "07:30 AM - 08:30 AM", title: "Wake Up & Breakfast", category: "meal", icon: "restaurant", note: "Drink 400ml water and eat high-protein breakfast (eggs / oats)." },
+                { id: 2, time: "09:00 AM - 10:45 AM", title: "CS Lecture (Algorithms)", category: "lecture", icon: "school", note: "Keep water bottle filled at desk for focus." },
+                { id: 3, time: "10:45 AM - 11:00 AM", title: "Energy Snack Break", category: "snack", icon: "energy_savings_leaf", note: "Grab almonds & banana before 2-hour practical lab." },
+                { id: 4, time: "11:00 AM - 01:00 PM", title: "Physics Practical Lab", category: "lab", icon: "science", note: "Active lab session. Stay hydrated." },
+                { id: 5, time: "01:15 PM - 02:15 PM", title: "Campus Cafeteria Lunch", category: "meal", icon: "lunch_dining", note: "Balanced meal: Brown rice/roti, grilled chicken/paneer & salad." },
+                { id: 6, time: "02:30 PM - 04:30 PM", title: "Data Structures & Lab", category: "lecture", icon: "menu_book", note: "Afternoon lecture block." },
+                { id: 7, time: "05:00 PM - 06:15 PM", title: "Campus Gym / Sports", category: "gym", icon: "fitness_center", note: "Cardio & strength. Electrolytes/water." },
+                { id: 8, time: "07:30 PM - 08:30 PM", title: "Nutritious Dinner", category: "meal", icon: "dinner_dining", note: "Light, fiber-rich dinner for restful sleep." },
+                { id: 9, time: "11:00 PM", title: "Sleep & Wind Down", category: "rest", icon: "bedtime", note: "Put phone away 30 mins before sleep to optimize recovery." }
+            ],
+            exam: [
+                { id: 1, time: "07:00 AM - 08:00 AM", title: "Morning Energy Fuel", category: "meal", icon: "restaurant", note: "Complex carbs & green tea for sustained memory focus." },
+                { id: 2, time: "08:30 AM - 12:30 PM", title: "Deep Study Block 1", category: "study", icon: "menu_book", note: "50/10 Pomodoro study session. Water every hour." },
+                { id: 3, time: "12:30 PM - 01:30 PM", title: "Healthy Lunch", category: "meal", icon: "lunch_dining", note: "Lean protein & vegetables." },
+                { id: 4, time: "02:00 PM - 05:00 PM", title: "Revision & Mock Tests", category: "study", icon: "school", note: "Exam problem solving." },
+                { id: 5, time: "05:30 PM - 06:15 PM", title: "Evening Walk & Refresh", category: "gym", icon: "directions_walk", note: "Clear mind with light cardio." },
+                { id: 6, time: "07:30 PM - 08:30 PM", title: "Dinner & Sleep", category: "rest", icon: "bedtime", note: "Get at least 7.5 hours of sleep before exam." }
+            ],
+            fitness: [
+                { id: 1, time: "06:30 AM - 07:45 AM", title: "Morning Gym Workout", category: "gym", icon: "fitness_center", note: "Warm-up + Strength Training + Whey protein." },
+                { id: 2, time: "08:15 AM - 09:00 AM", title: "Post-Workout Breakfast", category: "meal", icon: "restaurant", note: "Oatmeal with peanut butter & 3 boiled eggs." },
+                { id: 3, time: "09:30 AM - 01:00 PM", title: "Classes & Labs", category: "lecture", icon: "school", note: "Drink 1L water across morning hours." },
+                { id: 4, time: "01:15 PM - 02:15 PM", title: "High-Protein Lunch", category: "meal", icon: "lunch_dining", note: "35g protein target with complex carbs." },
+                { id: 5, time: "05:00 PM - 06:00 PM", title: "Evening Stretch & Study", category: "study", icon: "self_improvement", note: "Mobility routine and coursework." },
+                { id: 6, time: "07:30 PM - 08:30 PM", title: "Dinner & Hydration", category: "meal", icon: "dinner_dining", note: "Hydrate and rest." }
+            ]
+        };
+
+        let currentSchedule = JSON.parse(localStorage.getItem('student_schedule_data')) || standaloneDefaultSchedules.college;
+
+        function getStandaloneScheduleLock() {
+            let lockData = JSON.parse(localStorage.getItem('student_schedule_lock_meta'));
+            if (!lockData) {
+                const now = Date.now();
+                lockData = {
+                    lockedAt: now,
+                    unlockAt: now + (7 * 24 * 60 * 60 * 1000),
+                    isLocked: true,
+                    overrideDate: null,
+                    overrideReason: null
+                };
+                localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lockData));
+            }
+            return lockData;
+        }
+
+        function isStandaloneScheduleCurrentlyLocked() {
+            const lock = getStandaloneScheduleLock();
+            if (lock.overrideDate) return false;
+            const now = Date.now();
+            return lock.isLocked && now < lock.unlockAt;
+        }
+
+        function renderStandaloneLockBanner() {
+            const banner = document.getElementById('standalone-lock-status-banner');
+            const cycleBadge = document.getElementById('standalone-schedule-cycle-badge');
+            const saveBtnText = document.getElementById('btn-save-schedule-standalone-text');
+            if (!banner) return;
+
+            const lock = getStandaloneScheduleLock();
+            const now = Date.now();
+
+            if (lock.overrideDate) {
+                if (cycleBadge) cycleBadge.textContent = `🔓 Override Active for ${lock.overrideDate}`;
+                if (saveBtnText) saveBtnText.textContent = `Save & Re-Lock Schedule`;
+                banner.innerHTML = `
+                    <div class="bg-gradient-to-r from-amber-500/10 via-amber-100/50 to-amber-50 border-2 border-amber-400 rounded-3xl p-5 md:p-6 shadow-sm">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-md">
+                                    <span class="material-symbols-outlined text-[24px]">lock_open</span>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-amber-200 text-amber-900 border border-amber-300">Specific Date Override Active</span>
+                                        <span class="text-xs font-bold text-slate-700">Target Date: <strong>${escapeHtml(lock.overrideDate)}</strong></span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 leading-tight">Confirmed Reason: ${escapeHtml(lock.overrideReason || 'Academic Modification')}</h3>
+                                    <p class="text-xs text-slate-600 mt-1">All timetable inputs below are unlocked for this confirmed date. Once you finish modifying, save your schedule to re-lock.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                                <button type="button" onclick="reLockStandaloneSchedule()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px] text-emerald-400">lock</span>
+                                    <span>Finish &amp; Re-Lock</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (now < lock.unlockAt && lock.isLocked) {
+                const diffMs = lock.unlockAt - now;
+                const daysRemaining = Math.floor(diffMs / (24 * 60 * 60 * 1000));
+                const hoursRemaining = Math.floor((diffMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+                const unlockDateStr = new Date(lock.unlockAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+                if (cycleBadge) cycleBadge.textContent = `🔒 7-Day Lock: ${daysRemaining}d ${hoursRemaining}h Left`;
+                if (saveBtnText) saveBtnText.textContent = `Schedule Locked (7-Day Cycle)`;
+                banner.innerHTML = `
+                    <div class="bg-gradient-to-r from-emerald-500/10 via-emerald-100/40 to-teal-50 border-2 border-emerald-500/80 rounded-3xl p-5 md:p-6 shadow-sm">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-md">
+                                    <span class="material-symbols-outlined text-[24px]">lock</span>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-200 text-emerald-900 border border-emerald-300">🔒 7-Day Routine Consistency Lock</span>
+                                        <span class="text-xs font-bold text-emerald-800">${daysRemaining} Days, ${hoursRemaining} Hours Remaining (Locked till ${unlockDateStr})</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 leading-tight">Student Routine &amp; Nutrition Synchronization Active</h3>
+                                    <p class="text-xs text-slate-600 mt-1 max-w-2xl">To form stable study habits and metabolic balance, daily schedules are locked for 1 week. After 1 week, you will complete a mandatory weekly rescheduling. If you need to modify a specific date early, confirmation is required.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 w-full lg:w-auto shrink-0">
+                                <button type="button" onclick="openStandaloneSpecificDateModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+                                    <span>Change for Specific Date</span>
+                                </button>
+                                <button type="button" onclick="simulateStandaloneOneWeekExpired()" title="Fast-forward time by 7 days to test the mandatory weekly review process" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1 active:scale-95">
+                                    <span class="material-symbols-outlined text-[16px] text-amber-600">fast_forward</span>
+                                    <span>Test 1-Week Expired</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (cycleBadge) cycleBadge.textContent = `⚠️ Mandatory Reschedule Required`;
+                if (saveBtnText) saveBtnText.textContent = `Confirm & Lock New 7-Day Routine`;
+                banner.innerHTML = `
+                    <div class="bg-gradient-to-r from-purple-500/15 via-rose-500/10 to-amber-50 border-2 border-purple-500 rounded-3xl p-5 md:p-6 shadow-md animate-pulse">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-lg">
+                                    <span class="material-symbols-outlined text-[24px]">published_with_changes</span>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-purple-200 text-purple-900 border border-purple-300">Mandatory Weekly Process</span>
+                                        <span class="text-xs font-bold text-rose-700">1-Week Cycle Completed • Routine Reschedule Required</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 leading-tight">Review &amp; Re-confirm Your Daily Timetable for the New Week</h3>
+                                    <p class="text-xs text-slate-600 mt-1 max-w-2xl">Your 7-day schedule period has ended! All students are required to update/verify lectures, labs, and nutrition windows for the upcoming academic week.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 w-full lg:w-auto shrink-0">
+                                <button type="button" onclick="confirmStandaloneWeeklyReschedule()" class="bg-purple-700 hover:bg-purple-800 text-white px-5 py-3 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md active:scale-95">
+                                    <span class="material-symbols-outlined text-[18px]">verified</span>
+                                    <span>Confirm &amp; Lock New 7-Day Routine</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function openStandaloneSpecificDateModal() {
+            const modal = document.getElementById('standalone-confirmation-modal');
+            const dateInput = document.getElementById('standalone-modal-override-date');
+            const agreeCheckbox = document.getElementById('standalone-modal-override-agree');
+            if (dateInput) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+            }
+            if (agreeCheckbox) agreeCheckbox.checked = false;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeStandaloneSpecificDateModal() {
+            const modal = document.getElementById('standalone-confirmation-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmStandaloneSpecificDateOverride(e) {
+            e.preventDefault();
+            const dateVal = document.getElementById('standalone-modal-override-date').value;
+            const reasonVal = document.getElementById('standalone-modal-override-reason').value;
+
+            if (!dateVal) {
+                alert('⚠️ Please select a specific date.');
+                return;
+            }
+
+            const lock = getStandaloneScheduleLock();
+            lock.overrideDate = dateVal;
+            lock.overrideReason = reasonVal;
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+
+            closeStandaloneSpecificDateModal();
+            renderStandaloneCards();
+            alert(`🔓 Schedule Unlocked for ${dateVal}!\n\nReason: "${reasonVal}". You can now edit your timetable slots for this confirmed date.`);
+        }
+
+        function reLockStandaloneSchedule() {
+            const lock = getStandaloneScheduleLock();
+            lock.overrideDate = null;
+            lock.overrideReason = null;
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            renderStandaloneCards();
+            alert('🔒 Schedule re-locked for your regular 7-day academic cycle.');
+        }
+
+        function simulateStandaloneOneWeekExpired() {
+            const lock = getStandaloneScheduleLock();
+            lock.unlockAt = Date.now() - 1000;
+            lock.overrideDate = null;
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            renderStandaloneCards();
+            alert('⚡ 1-Week Cycle Expired!\n\nMandatory weekly routine rescheduling is now activated. All timetable slots are editable for your new week.');
+        }
+
+        function confirmStandaloneWeeklyReschedule() {
+            const now = Date.now();
+            const lock = {
+                lockedAt: now,
+                unlockAt: now + (7 * 24 * 60 * 60 * 1000),
+                isLocked: true,
+                overrideDate: null,
+                overrideReason: null
+            };
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+            renderStandaloneCards();
+            alert('🎉 New 7-Day Academic Timetable Locked!\n\nYour weekly routine and meal timings are now synchronized for the next 7 days.');
+        }
+
+        function handleStandaloneAddSlotClick() {
+            if (isStandaloneScheduleCurrentlyLocked()) {
+                const lock = getStandaloneScheduleLock();
+                const diffMs = lock.unlockAt - Date.now();
+                const daysRemaining = Math.max(0, Math.floor(diffMs / (24 * 60 * 60 * 1000)));
+                const confirmChange = confirm(`🔒 Schedule Locked for 7-Day Cycle (${daysRemaining} days remaining).\n\nTo add/modify slots before the 1-week mandatory review, you must confirm modification for a specific date.\n\nWould you like to request an edit for a specific date now?`);
+                if (confirmChange) openStandaloneSpecificDateModal();
+                return;
+            }
+            addNewScheduleSlot();
+        }
+
+        function renderStandaloneCards() {
+            renderStandaloneLockBanner();
+            const container = document.getElementById('standalone-schedule-list');
+            if (!container) return;
+
+            const isLocked = isStandaloneScheduleCurrentlyLocked();
+
+            if (currentSchedule.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center">
+                        <p class="text-slate-500 font-semibold mb-3">No activity slots yet.</p>
+                        <button onclick="loadStandalonePreset('college')" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">Load Default Timetable</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentSchedule.map((slot, index) => {
+                let icon = slot.icon || "event";
+                if (slot.category === 'lecture') icon = "school";
+                else if (slot.category === 'lab') icon = "science";
+                else if (slot.category === 'snack') icon = "energy_savings_leaf";
+                else if (slot.category === 'gym') icon = "fitness_center";
+                else if (slot.category === 'study') icon = "menu_book";
+                else if (slot.category === 'rest') icon = "bedtime";
+                else if (slot.category === 'meal') icon = "restaurant";
+
+                const disabledAttr = isLocked ? 'disabled' : '';
+                const inputBgClass = isLocked ? 'bg-slate-100/70 border-slate-200 text-slate-700 cursor-not-allowed' : 'bg-slate-50 border-slate-200 text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500';
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm transition hover:shadow-md flex flex-col md:flex-row items-start md:items-center gap-4 group ${isLocked ? 'opacity-95' : ''}">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-lg shrink-0 border border-slate-200">
+                            <span class="material-symbols-outlined text-[24px] text-emerald-600">${icon}</span>
+                        </div>
+
+                        <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                            <!-- Time Input -->
+                            <div class="md:col-span-3">
+                                <div class="flex items-center justify-between mb-0.5">
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase">Time Range</label>
+                                    ${isLocked ? '<span class="text-[9px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">🔒 Locked</span>' : ''}
+                                </div>
+                                <input type="text" ${disabledAttr} value="${escapeHtml(slot.time)}" onchange="updateSlot(${index}, 'time', this.value)" class="w-full ${inputBgClass} rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none transition" placeholder="e.g. 09:00 AM - 10:30 AM"/>
+                            </div>
+
+                            <!-- Activity Title Input -->
+                            <div class="md:col-span-4">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Activity / Lecture</label>
+                                <input type="text" ${disabledAttr} value="${escapeHtml(slot.title)}" onchange="updateSlot(${index}, 'title', this.value)" class="w-full ${inputBgClass} rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none transition" placeholder="e.g. CS Lecture"/>
+                            </div>
+
+                            <!-- Category Selector -->
+                            <div class="md:col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Category</label>
+                                <select ${disabledAttr} onchange="updateSlot(${index}, 'category', this.value)" class="w-full ${inputBgClass} rounded-lg px-2 py-1.5 text-xs font-semibold outline-none transition ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer'}">
+                                    <option value="meal" ${slot.category === 'meal' ? 'selected' : ''}>🍽️ Meal</option>
+                                    <option value="snack" ${slot.category === 'snack' ? 'selected' : ''}>⚡ Snack</option>
+                                    <option value="lecture" ${slot.category === 'lecture' ? 'selected' : ''}>📚 Lecture</option>
+                                    <option value="lab" ${slot.category === 'lab' ? 'selected' : ''}>🧪 Lab</option>
+                                    <option value="study" ${slot.category === 'study' ? 'selected' : ''}>📖 Study</option>
+                                    <option value="gym" ${slot.category === 'gym' ? 'selected' : ''}>💪 Gym</option>
+                                    <option value="rest" ${slot.category === 'rest' ? 'selected' : ''}>😴 Sleep</option>
+                                </select>
+                            </div>
+
+                            <!-- Note / Reminder Input -->
+                            <div class="md:col-span-3">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Nutrition / Reminder</label>
+                                <input type="text" ${disabledAttr} value="${escapeHtml(slot.note || '')}" onchange="updateSlot(${index}, 'note', this.value)" class="w-full ${inputBgClass} rounded-lg px-2.5 py-1.5 text-xs outline-none transition" placeholder="e.g. Drink 300ml water"/>
+                            </div>
+                        </div>
+
+                        <!-- Delete Button -->
+                        ${isLocked ? `
+                            <button type="button" onclick="handleStandaloneAddSlotClick()" class="text-slate-300 hover:text-amber-600 hover:bg-amber-50 p-2 rounded-lg transition active:scale-95 shrink-0 self-end md:self-center" title="Schedule is locked for 7-day cycle. Click to request specific date edit.">
+                                <span class="material-symbols-outlined text-[20px]">lock</span>
+                            </button>
+                        ` : `
+                            <button type="button" onclick="deleteSlot(${index})" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-lg transition active:scale-95 shrink-0 self-end md:self-center" title="Delete Slot">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function updateSlot(index, field, value) {
+            if (isStandaloneScheduleCurrentlyLocked()) {
+                alert('🔒 Schedule is locked for 7 days. Please use "Change for Specific Date" to make confirmed alterations.');
+                renderStandaloneCards();
+                return;
+            }
+            if (currentSchedule[index]) {
+                currentSchedule[index][field] = value;
+                localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+                if (field === 'category') renderStandaloneCards();
+            }
+        }
+
+        function addNewScheduleSlot() {
+            currentSchedule.push({
+                id: Date.now(),
+                time: "03:00 PM - 04:00 PM",
+                title: "New Activity / Study Slot",
+                category: "study",
+                icon: "event",
+                note: "Add your custom note or reminder here."
+            });
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+            renderStandaloneCards();
+        }
+
+        function deleteSlot(index) {
+            if (isStandaloneScheduleCurrentlyLocked()) {
+                handleStandaloneAddSlotClick();
+                return;
+            }
+            currentSchedule.splice(index, 1);
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+            renderStandaloneCards();
+        }
+
+        function loadStandalonePreset(preset) {
+            if (isStandaloneScheduleCurrentlyLocked()) {
+                const confirmChange = confirm("🔒 Daily schedule is currently locked for a 7-day consistency cycle.\n\nWould you like to request an edit for a specific date to load a new template?");
+                if (confirmChange) openStandaloneSpecificDateModal();
+                return;
+            }
+            if (standaloneDefaultSchedules[preset]) {
+                currentSchedule = JSON.parse(JSON.stringify(standaloneDefaultSchedules[preset]));
+                localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+                renderStandaloneCards();
+                alert(`Loaded ${preset.toUpperCase()} schedule preset! All slots are ready.`);
+            }
+        }
+
+        function saveStandaloneSchedule() {
+            if (isStandaloneScheduleCurrentlyLocked()) {
+                const lock = getStandaloneScheduleLock();
+                const diffMs = lock.unlockAt - Date.now();
+                const daysRemaining = Math.max(0, Math.floor(diffMs / (24 * 60 * 60 * 1000)));
+                alert(`🔒 Schedule is currently locked for your 7-day cycle (${daysRemaining} days remaining).\n\nIf your lecture or exam timings changed for a specific date, click "Change for Specific Date".`);
+                return;
+            }
+
+            const lock = getStandaloneScheduleLock();
+            if (lock.overrideDate) {
+                lock.overrideDate = null;
+                lock.overrideReason = null;
+            } else {
+                const now = Date.now();
+                lock.lockedAt = now;
+                lock.unlockAt = now + (7 * 24 * 60 * 60 * 1000);
+                lock.isLocked = true;
+            }
+            localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lock));
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+            renderStandaloneCards();
+            alert('✅ Daily student schedule successfully saved and locked for a 7-day academic consistency cycle!\n\nYou can modify specific dates anytime with user confirmation.');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStandaloneCards();
+        });
+        renderStandaloneCards();
+    </script>
+</body>
+</html>

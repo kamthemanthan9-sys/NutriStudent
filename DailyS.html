@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nutistudent - Daily Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdbca",
+                        "inverse-surface": "#213145",
+                        "tertiary-container": "#28c38a",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#006e2f",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-background": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#5c2400",
+                        "on-error": "#ffffff",
+                        "secondary": "#9d4300",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#4ae176",
+                        "secondary-container": "#fd761a",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-tertiary-container": "#004a31",
+                        "outline-variant": "#bccbb9",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#004b1e",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-secondary-fixed-variant": "#783200",
+                        "tertiary": "#006c49",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "surface-tint": "#006e2f",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-fixed": "#002113",
+                        "on-surface": "#0b1c30",
+                        "primary-container": "#22c55e",
+                        "outline": "#6d7b6c",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed": "#341100",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "20px",
+                        "container-padding-desktop": "40px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "section-gap": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .editable-input { background: transparent; border: none; padding: 0; outline: none; }
+        .editable-input:focus { border-bottom: 2px solid var(--tw-colors-primary); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+<!-- Mobile Header Nav -->
+<header class="flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-16 w-full z-50 bg-surface dark:bg-on-background shadow-sm md:hidden sticky top-0 border-b border-outline-variant">
+    <div class="flex items-center gap-2">
+        <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='index.html?view=dashboard'" class="p-1.5 rounded-lg text-primary hover:bg-surface-container transition active:scale-95 cursor-pointer" title="Go Back">
+            <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-lg flex items-center justify-center font-bold text-lg shadow-sm">N</div>
+            <span class="font-display-lg text-title-md font-extrabold text-primary">NutriStudent</span>
+        </a>
+    </div>
+    <div class="flex gap-4">
+        <span class="material-symbols-outlined text-primary cursor-pointer" onclick="alert('You have 2 schedule notifications for today.')">notifications</span>
+        <a href="register.html" class="material-symbols-outlined text-primary cursor-pointer">account_circle</a>
+    </div>
+</header>
+
+<!-- Desktop SideNav -->
+<nav class="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 bg-surface border-r border-outline-variant z-40 shadow-lg px-4 py-6">
+    <div class="flex items-center gap-3 mb-6 px-1">
+        <div class="w-10 h-10 bg-gradient-to-br from-[#059669] to-[#10b981] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md shrink-0">N</div>
+        <div>
+            <h1 class="font-display-lg text-lg text-primary font-bold tracking-tight leading-tight">NutriStudent</h1>
+            <p class="font-label-sm text-[10px] text-on-surface-variant">Healthy Habits</p>
+        </div>
+    </div>
+    <div class="flex flex-col gap-2">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-title-md text-body-md">Home</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="meal.html">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span class="font-title-md text-body-md">Log</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="nutriTrend.html">
+            <span class="material-symbols-outlined">insights</span>
+            <span class="font-title-md text-body-md">Trends</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container font-bold transition-colors" href="DailyS.html">
+            <span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>calendar_today</span>
+            <span class="font-title-md text-body-md">Schedule</span>
+        </a>
+    </div>
+    <div class="mt-auto px-4">
+        <div class="flex items-center gap-3 py-3 text-on-surface-variant">
+            <img class="w-10 h-10 rounded-full object-cover shadow-sm" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcXMpl65a0F3omj6wS4wuvLj5zjDyMx4KWmyuPatcAgwiA7rUlP06AbpBzd5OtRw4al1PhpZ3zNC5nDttqrt5P5tcFH3SWquuppE9bipRx5PqZHjEVVKH-Wv3ArJBbAaqQwuL2zOPRNEXZJl_OFQ5XJBsjZAZ5Ipr5nxJmgFf21BgClI6tBIA0a1Q0VkTKcUgBntFxbNsJK2aqw5f1UkQ5dF-_cn-vwoRLF0CaxSynO3Zhizn-jmzQ"/>
+            <div class="flex flex-col">
+                <span class="font-title-md text-label-sm font-bold text-on-surface">Alex R.</span>
+                <span class="font-body-md text-label-sm text-on-surface-variant">Sophomore</span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-container-padding-mobile md:p-container-padding-desktop pb-32 md:pb-container-padding-desktop">
+    <!-- Mandatory Step 3 Banner -->
+    <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200 rounded-2xl p-4 md:p-5 mb-6 shadow-sm flex items-start gap-3.5">
+        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">3</div>
+        <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-full border border-emerald-300">Mandatory Onboarding Step 3 of 3</span>
+                <span class="text-xs font-bold text-slate-600">Daily Student Timetable Setup</span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                All students must configure their daily timetable slots (classes, study periods, gym, and meal windows) so NutriStudent can automatically synchronize energy-boosting meal suggestions around your lectures and labs.
+            </p>
+        </div>
+    </div>
+
+    <!-- Quick Schedule Templates & Actions Bar -->
+    <div class="bg-white rounded-2xl p-4 md:p-6 border border-slate-200 shadow-sm mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Quick Load Presets</span>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadPresetSchedule('college')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition active:scale-95 flex items-center gap-1">
+                    <span>🎓 College Timetable (Default)</span>
+                </button>
+                <button type="button" onclick="loadPresetSchedule('exam')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition active:scale-95 flex items-center gap-1">
+                    <span>📖 Exam / Study Day</span>
+                </button>
+                <button type="button" onclick="loadPresetSchedule('fitness')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition active:scale-95 flex items-center gap-1">
+                    <span>💪 Gym &amp; Fitness Day</span>
+                </button>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 w-full md:w-auto">
+            <button type="button" onclick="addNewScheduleCard()" class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>Add Activity Slot</span>
+            </button>
+            <button type="button" onclick="saveSchedule()" class="flex-1 md:flex-none bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+                <span class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span>
+                <span>Confirm &amp; Enter Dashboard</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Editable Activity Slots List -->
+    <div id="schedule-cards-list" class="space-y-4 max-w-4xl">
+        <!-- Injected via JavaScript -->
+    </div>
+</main>
+
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-4 pb-safe bg-surface-container-lowest border-t border-outline-variant rounded-t-xl shadow-lg md:hidden">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="index.html"><span class="material-symbols-outlined">dashboard</span><span class="font-label-sm text-label-sm mt-1">Home</span></a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="meal.html"><span class="material-symbols-outlined">add_circle</span><span class="font-label-sm text-label-sm mt-1">Log</span></a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="nutriTrend.html"><span class="material-symbols-outlined">insights</span><span class="font-label-sm text-label-sm mt-1">Trends</span></a>
+    <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="DailyS.html"><span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>calendar_today</span><span class="font-label-sm text-label-sm mt-1 font-bold">Schedule</span></a>
+</nav>
+
+<!-- JavaScript Interactivity -->
+<script>
+    const defaultSchedules = {
+        college: [
+            { id: 1, time: "07:30 AM - 08:30 AM", title: "Wake Up & Breakfast", category: "meal", icon: "restaurant", note: "Drink 400ml water and eat high-protein breakfast (eggs / oats)." },
+            { id: 2, time: "09:00 AM - 10:45 AM", title: "CS Lecture (Algorithms)", category: "lecture", icon: "school", note: "Keep water bottle filled at desk for focus." },
+            { id: 3, time: "10:45 AM - 11:00 AM", title: "Energy Snack Break", category: "snack", icon: "energy_savings_leaf", note: "Grab almonds & banana before 2-hour practical lab." },
+            { id: 4, time: "11:00 AM - 01:00 PM", title: "Physics Practical Lab", category: "lab", icon: "science", note: "Active lab session. Stay hydrated." },
+            { id: 5, time: "01:15 PM - 02:15 PM", title: "Campus Cafeteria Lunch", category: "meal", icon: "lunch_dining", note: "Balanced meal: Brown rice/roti, grilled chicken/paneer & salad." },
+            { id: 6, time: "02:30 PM - 04:30 PM", title: "Data Structures & Lab", category: "lecture", icon: "menu_book", note: "Afternoon lecture block." },
+            { id: 7, time: "05:00 PM - 06:15 PM", title: "Campus Gym / Sports", category: "gym", icon: "fitness_center", note: "Cardio & strength. Electrolytes/water." },
+            { id: 8, time: "07:30 PM - 08:30 PM", title: "Nutritious Dinner", category: "meal", icon: "dinner_dining", note: "Light, fiber-rich dinner for restful sleep." },
+            { id: 9, time: "11:00 PM", title: "Sleep & Wind Down", category: "rest", icon: "bedtime", note: "Put phone away 30 mins before sleep to optimize recovery." }
+        ],
+        exam: [
+            { id: 1, time: "07:00 AM - 08:00 AM", title: "Morning Energy Fuel", category: "meal", icon: "restaurant", note: "Complex carbs & green tea for sustained memory focus." },
+            { id: 2, time: "08:30 AM - 12:30 PM", title: "Deep Study Block 1", category: "study", icon: "menu_book", note: "50/10 Pomodoro study session. Water every hour." },
+            { id: 3, time: "12:30 PM - 01:30 PM", title: "Healthy Lunch", category: "meal", icon: "lunch_dining", note: "Lean protein & vegetables." },
+            { id: 4, time: "02:00 PM - 05:00 PM", title: "Revision & Mock Tests", category: "study", icon: "school", note: "Exam problem solving." },
+            { id: 5, time: "05:30 PM - 06:15 PM", title: "Evening Walk & Refresh", category: "gym", icon: "directions_walk", note: "Clear mind with light cardio." },
+            { id: 6, time: "07:30 PM - 08:30 PM", title: "Dinner & Sleep", category: "rest", icon: "bedtime", note: "Get at least 7.5 hours of sleep before exam." }
+        ],
+        fitness: [
+            { id: 1, time: "06:30 AM - 07:45 AM", title: "Morning Gym Workout", category: "gym", icon: "fitness_center", note: "Warm-up + Strength Training + Whey protein." },
+            { id: 2, time: "08:15 AM - 09:00 AM", title: "Post-Workout Breakfast", category: "meal", icon: "restaurant", note: "Oatmeal with peanut butter & 3 boiled eggs." },
+            { id: 3, time: "09:30 AM - 01:00 PM", title: "Classes & Labs", category: "lecture", icon: "school", note: "Drink 1L water across morning hours." },
+            { id: 4, time: "01:15 PM - 02:15 PM", title: "High-Protein Lunch", category: "meal", icon: "lunch_dining", note: "35g protein target with complex carbs." },
+            { id: 5, time: "05:00 PM - 06:00 PM", title: "Evening Stretch & Study", category: "study", icon: "self_improvement", note: "Mobility routine and coursework." },
+            { id: 6, time: "07:30 PM - 08:30 PM", title: "Dinner & Hydration", category: "meal", icon: "dinner_dining", note: "Hydrate and rest." }
+        ]
+    };
+
+    let currentSchedule = JSON.parse(localStorage.getItem('student_schedule_data')) || defaultSchedules.college;
+
+    function renderScheduleCards() {
+        const container = document.getElementById('schedule-cards-list');
+        if (!container) return;
+
+        if (currentSchedule.length === 0) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center">
+                    <p class="text-slate-500 font-semibold mb-3">No activity slots yet.</p>
+                    <button onclick="loadPresetSchedule('college')" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">Load Default Timetable</button>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = currentSchedule.map((slot, index) => {
+            let catColor = "emerald";
+            let catLabel = "Meal / Snack";
+            let icon = slot.icon || "event";
+
+            if (slot.category === 'lecture') { catColor = "blue"; catLabel = "Lecture"; icon = "school"; }
+            else if (slot.category === 'lab') { catColor = "teal"; catLabel = "Practical Lab"; icon = "science"; }
+            else if (slot.category === 'snack') { catColor = "purple"; catLabel = "Snack Break"; icon = "energy_savings_leaf"; }
+            else if (slot.category === 'gym') { catColor = "indigo"; catLabel = "Gym / Workout"; icon = "fitness_center"; }
+            else if (slot.category === 'study') { catColor = "amber"; catLabel = "Self Study"; icon = "menu_book"; }
+            else if (slot.category === 'rest') { catColor = "slate"; catLabel = "Sleep / Rest"; icon = "bedtime"; }
+
+            return `
+                <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm transition hover:shadow-md flex flex-col md:flex-row items-start md:items-center gap-4 group">
+                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-lg shrink-0 border border-slate-200">
+                        <span class="material-symbols-outlined text-[24px] text-emerald-600">${icon}</span>
+                    </div>
+
+                    <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                        <!-- Time Input -->
+                        <div class="md:col-span-3">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Time Range</label>
+                            <input type="text" value="${escapeHtml(slot.time)}" onchange="updateSlotField(${index}, 'time', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none transition" placeholder="e.g. 09:00 AM - 10:30 AM"/>
+                        </div>
+
+                        <!-- Activity Title Input -->
+                        <div class="md:col-span-4">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Activity / Lecture</label>
+                            <input type="text" value="${escapeHtml(slot.title)}" onchange="updateSlotField(${index}, 'title', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none transition" placeholder="e.g. CS Lecture"/>
+                        </div>
+
+                        <!-- Category Selector -->
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Category</label>
+                            <select onchange="updateSlotField(${index}, 'category', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none cursor-pointer transition">
+                                <option value="meal" ${slot.category === 'meal' ? 'selected' : ''}>🍽️ Meal</option>
+                                <option value="snack" ${slot.category === 'snack' ? 'selected' : ''}>⚡ Snack</option>
+                                <option value="lecture" ${slot.category === 'lecture' ? 'selected' : ''}>📚 Lecture</option>
+                                <option value="lab" ${slot.category === 'lab' ? 'selected' : ''}>🧪 Lab</option>
+                                <option value="study" ${slot.category === 'study' ? 'selected' : ''}>📖 Study</option>
+                                <option value="gym" ${slot.category === 'gym' ? 'selected' : ''}>💪 Gym</option>
+                                <option value="rest" ${slot.category === 'rest' ? 'selected' : ''}>😴 Sleep</option>
+                            </select>
+                        </div>
+
+                        <!-- Note / Reminder Input -->
+                        <div class="md:col-span-3">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Nutrition / Reminder</label>
+                            <input type="text" value="${escapeHtml(slot.note || '')}" onchange="updateSlotField(${index}, 'note', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none transition" placeholder="e.g. Drink 300ml water"/>
+                        </div>
+                    </div>
+
+                    <!-- Delete Button -->
+                    <button type="button" onclick="deleteScheduleCard(${index})" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-lg transition active:scale-95 shrink-0 self-end md:self-center" title="Delete Slot">
+                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function updateSlotField(index, field, value) {
+        if (currentSchedule[index]) {
+            currentSchedule[index][field] = value;
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+            if (field === 'category') renderScheduleCards();
+        }
+    }
+
+    function addNewScheduleCard() {
+        currentSchedule.push({
+            id: Date.now(),
+            time: "03:00 PM - 04:00 PM",
+            title: "New Activity / Study Slot",
+            category: "study",
+            icon: "event",
+            note: "Add your custom note or reminder here."
+        });
+        localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+        renderScheduleCards();
+    }
+
+    function deleteScheduleCard(index) {
+        currentSchedule.splice(index, 1);
+        localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+        renderScheduleCards();
+    }
+
+    function loadPresetSchedule(preset) {
+        if (defaultSchedules[preset]) {
+            currentSchedule = JSON.parse(JSON.stringify(defaultSchedules[preset]));
+            localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+            renderScheduleCards();
+            alert(`Loaded ${preset.toUpperCase()} schedule preset! All slots are fully editable.`);
+        }
+    }
+
+    function saveSchedule() {
+        if (currentSchedule.length < 2) {
+            alert('⚠️ Please configure at least 2 schedule slots before saving.');
+            return;
+        }
+        const now = Date.now();
+        const lockData = {
+            lockedAt: now,
+            unlockAt: now + (7 * 24 * 60 * 60 * 1000), // 7-day lock
+            isLocked: true,
+            overrideDate: null,
+            overrideReason: null
+        };
+        localStorage.setItem('student_schedule_lock_meta', JSON.stringify(lockData));
+        localStorage.setItem('student_schedule_data', JSON.stringify(currentSchedule));
+        alert('🎉 Onboarding Complete!\n\n✅ Step 1: Account Registered\n✅ Step 2: BMI & Nutritional Profile Saved\n✅ Step 3: Daily Student Timetable Configured & Locked for 1 Week\n\n🔒 Note: Your routine is locked for a 7-day consistency cycle. Opening your Dashboard...');
+        window.location.href = 'index.html?view=dashboard';
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        renderScheduleCards();
+    });
+    renderScheduleCards();
+</script>
+</body>
+</html>
